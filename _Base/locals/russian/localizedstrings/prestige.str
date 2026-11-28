@@ -77,4 +77,7 @@ LANG_RUSSIAN     "Это нельзя отменить. Получить новое престижное звание? Вы буде
 REFERENCE        WAIT
 LANG_RUSSIAN     "Пожалуйста, подождите другого игрока."
 
+REFERENCE        RESUME
+LANG_RUSSIAN     "Ваша разблокировка престижа будет продолжена."
+
 ENDMARKER

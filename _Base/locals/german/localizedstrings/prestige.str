@@ -77,4 +77,7 @@ LANG_GERMAN     "This cannot be undone. Enter Prestige Mode now? You will be rec
 REFERENCE        WAIT
 LANG_GERMAN      "Please wait for the other player."
 
+REFERENCE        RESUME
+LANG_GERMAN      "Your prestige unlock will continue."
+
 ENDMARKER

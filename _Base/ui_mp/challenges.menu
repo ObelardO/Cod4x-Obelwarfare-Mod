@@ -266,17 +266,16 @@
 
 		#define PRESTIGE_AT_CAP ( stat( 2326 ) < MAX_PRESTIGE && stat( 252 ) == MAX_RANK )
 		#define PRESTIGE_DONE ( stat( 2326 ) >= MAX_PRESTIGE )
-		#define PRESTIGE_SERVER ( dvarInt( ui_prestige_enable ) == 1 )
 
 		// Same gap the tier separator uses. Index 11 sits one row under tier 10, plus one separator.
 		#undef CHOICE_SEP_TOTAL_SPACING
 		#define CHOICE_SEP_TOTAL_SPACING( itemIndex ) ((itemIndex <= 10) ? 10 : 20)
 
 		#define PRESTIGE_ROW_VIS when( dvarBool( cl_ingame ) );
-		#define PRESTIGE_OPEN_VIS when( dvarBool( cl_ingame ) && PRESTIGE_SERVER && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 );
-		#define PRESTIGE_NEW_VIS when( dvarBool( cl_ingame ) && PRESTIGE_SERVER && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 && stat( 267 ) == 0 );
-		#define PRESTIGE_LOCK_VIS when( dvarBool( cl_ingame ) && ( !PRESTIGE_SERVER || ( stat( 2326 ) < MAX_PRESTIGE && stat( 252 ) != MAX_RANK ) || ( PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) != 0 ) ) );
-		#define PRESTIGE_DONE_VIS when( dvarBool( cl_ingame ) && PRESTIGE_SERVER && PRESTIGE_DONE );
+		#define PRESTIGE_OPEN_VIS when( dvarBool( cl_ingame ) && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 );
+		#define PRESTIGE_NEW_VIS when( dvarBool( cl_ingame ) && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 && stat( 267 ) == 0 );
+		#define PRESTIGE_LOCK_VIS when( dvarBool( cl_ingame ) && !PRESTIGE_DONE && ( !PRESTIGE_AT_CAP || dvarInt( ui_prestige_lock ) != 0 ) );
+		#define PRESTIGE_DONE_VIS when( dvarBool( cl_ingame ) && PRESTIGE_DONE );
 
 		CHOICE_SEPARATOR_VIS( 10, PRESTIGE_ROW_VIS )
 
