@@ -45,7 +45,8 @@
 	HIDE_G( 1 ) HIDE_G( 2 ) HIDE_G( 3 ) HIDE_G( 4 ) HIDE_G( 5 ) \
 	HIDE_G( 6 ) HIDE_G( 7 ) HIDE_G( 8 ) HIDE_G( 9 ) HIDE_G( 10 ) \
 	hide "desc_prestige"; \
-	hide "desc_prestige_max";
+	hide "desc_prestige_max"; \
+	hide "desc_prestige_pending";
 	
 #define ORIGIN_DESCRIPTION		(CHOICE_X_START + 15) 320
 
@@ -125,7 +126,6 @@
 			STAT_UPDATE
 			HIDEALL_DESC
 			focusFirst;
-			setdvar ui_prestige_pct 0;
 		}
 		onEsc	{
 			scriptMenuResponse "challenges_back";
@@ -255,7 +255,7 @@
 		//===================== MENU SELECTION ====================
 		//=========================================================
 	
-		// One menu for the main menu and a match. cl_ingame hides the prestige row outside a match.
+		// One menu for the main menu and a match.
 		#undef CHOICE_X_START
 		#define CHOICE_X_START -320
 		#undef CHOICE_HORIZONTAL_ALIGN
@@ -264,31 +264,37 @@
 		#define ORIGIN_DESCRIPTION (CHOICE_X_START + 15) 372
 		#include "ui_mp/includes/challenges_rows.inc"
 
-		#define PRESTIGE_AT_CAP ( stat( 2326 ) < MAX_PRESTIGE && stat( 252 ) == MAX_RANK )
-		#define PRESTIGE_DONE ( stat( 2326 ) >= MAX_PRESTIGE )
+		#define PRESTIGE_AT_CAP ( stat( 262 ) == 0 && stat( 2326 ) < MAX_PRESTIGE && stat( 252 ) == MAX_RANK )
+		#define PRESTIGE_DONE ( stat( 262 ) == 0 && stat( 2326 ) >= MAX_PRESTIGE )
+		#define PRESTIGE_PENDING ( stat( 262 ) != 0 )
 
 		// Same gap the tier separator uses. Index 11 sits one row under tier 10, plus one separator.
 		#undef CHOICE_SEP_TOTAL_SPACING
 		#define CHOICE_SEP_TOTAL_SPACING( itemIndex ) ((itemIndex <= 10) ? 10 : 20)
 
-		#define PRESTIGE_ROW_VIS when( dvarBool( cl_ingame ) );
-		#define PRESTIGE_OPEN_VIS when( dvarBool( cl_ingame ) && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 );
-		#define PRESTIGE_NEW_VIS when( dvarBool( cl_ingame ) && PRESTIGE_AT_CAP && dvarInt( ui_prestige_lock ) == 0 && stat( 267 ) == 0 );
-		#define PRESTIGE_LOCK_VIS when( dvarBool( cl_ingame ) && !PRESTIGE_DONE && ( !PRESTIGE_AT_CAP || dvarInt( ui_prestige_lock ) != 0 ) );
-		#define PRESTIGE_DONE_VIS when( dvarBool( cl_ingame ) && PRESTIGE_DONE );
+		#define PRESTIGE_ROW_VIS when( 1 );
+		#define PRESTIGE_OPEN_VIS when( PRESTIGE_AT_CAP );
+		#define PRESTIGE_NEW_VIS when( PRESTIGE_AT_CAP && stat( 267 ) == 0 );
+		#define PRESTIGE_LOCK_VIS when( stat( 262 ) == 0 && stat( 2326 ) < MAX_PRESTIGE && stat( 252 ) != MAX_RANK );
+		#define PRESTIGE_DONE_VIS when( PRESTIGE_DONE );
+		#define PRESTIGE_PENDING_VIS when( PRESTIGE_PENDING );
 
 		CHOICE_SEPARATOR_VIS( 10, PRESTIGE_ROW_VIS )
 
 			PREPROC_TEXT_DRAW_ALIGNED_EXP( ORIGIN_DESCRIPTION 220 22 CHOICE_HORIZONTAL_ALIGN VERTICAL_ALIGN_TOP, 0 0, "@PRESTIGE_DESC", TEXTSIZE_SMALL, 0, 0, ITEM_ALIGN_MIDDLE_LEFT, CHOICE_TEXTCOLOR name "desc_prestige" )
 			PREPROC_TEXT_DRAW_ALIGNED_EXP( ORIGIN_DESCRIPTION 220 22 CHOICE_HORIZONTAL_ALIGN VERTICAL_ALIGN_TOP, 0 0, "@PRESTIGE_MAX", TEXTSIZE_SMALL, 0, 0, ITEM_ALIGN_MIDDLE_LEFT, CHOICE_TEXTCOLOR name "desc_prestige_max" )
+			PREPROC_TEXT_DRAW_ALIGNED_EXP( ORIGIN_DESCRIPTION 280 36 CHOICE_HORIZONTAL_ALIGN VERTICAL_ALIGN_TOP, 0 0, "@PRESTIGE_PENDING", TEXTSIZE_SMALL, 0, 0, ITEM_ALIGN_MIDDLE_LEFT, CHOICE_TEXTCOLOR name "desc_prestige_pending" )
 
-			CHOICE_BUTTON_FOCUS_VIS( 11, "@PRESTIGE_MODE", exec "statset 267 1"; open popup_prestige; hide "desc_prestige"; hide "desc_prestige_max";, show "desc_prestige"; hide "desc_prestige_max";, hide "desc_prestige"; hide "desc_prestige_max";, PRESTIGE_OPEN_VIS )
+			CHOICE_BUTTON_FOCUS_VIS( 11, "@PRESTIGE_MODE", exec "statset 267 1"; open popup_prestige; hide "desc_prestige"; hide "desc_prestige_max"; hide "desc_prestige_pending";, show "desc_prestige"; hide "desc_prestige_max"; hide "desc_prestige_pending";, hide "desc_prestige"; hide "desc_prestige_max"; hide "desc_prestige_pending";, PRESTIGE_OPEN_VIS )
 			CHOICE_NEWICON_VIS( 11, "specialty_new", PRESTIGE_NEW_VIS )
 			CHOICE_DBUTTON_VIS( 11, "@PRESTIGE_MODE", PRESTIGE_LOCK_VIS )
 			CHOICE_NEWICON_VIS( 11, "specialty_locked", PRESTIGE_LOCK_VIS )
 			CHOICE_BUTTON_BG( 11, PRESTIGE_DONE_VIS )
-			CHOICE_BUTTON_FOCUS_VIS_NOHI( 11, "@PRESTIGE_MODE", ;, show "desc_prestige_max"; hide "desc_prestige";, hide "desc_prestige_max";, PRESTIGE_DONE_VIS forecolor LOCAL_UNLOCK_COLOR )
-		CHOICE_NEWICON_VIS( 11, "specialty_locked", PRESTIGE_DONE_VIS )
+			CHOICE_BUTTON_FOCUS_VIS_NOHI( 11, "@PRESTIGE_MODE", ;, show "desc_prestige_max"; hide "desc_prestige"; hide "desc_prestige_pending";, hide "desc_prestige_max";, PRESTIGE_DONE_VIS forecolor LOCAL_UNLOCK_COLOR )
+			CHOICE_NEWICON_VIS( 11, "specialty_locked", PRESTIGE_DONE_VIS )
+			CHOICE_BUTTON_BG( 11, PRESTIGE_PENDING_VIS )
+			CHOICE_BUTTON_FOCUS_VIS_NOHI( 11, "@PRESTIGE_MODE", ;, show "desc_prestige_pending"; hide "desc_prestige"; hide "desc_prestige_max";, hide "desc_prestige_pending";, PRESTIGE_PENDING_VIS forecolor LOCAL_UNLOCK_COLOR )
+		CHOICE_NEWICON_VIS( 11, "specialty_locked", PRESTIGE_PENDING_VIS )
 
 
 		#include "ui_mp/player_info.inc"

@@ -80,4 +80,7 @@ LANG_SPANISH     "Please wait for the other player."
 REFERENCE        RESUME
 LANG_SPANISH     "Your prestige unlock will continue."
 
+REFERENCE        PENDING
+LANG_SPANISH     "Connect to the Legacy server to start your new prestige."
+
 ENDMARKER

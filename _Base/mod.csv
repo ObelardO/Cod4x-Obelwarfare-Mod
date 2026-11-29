@@ -269,9 +269,9 @@ material,animbg_blur_back
 rawfile,mp/CoD2maps.arena
 stringtable,mp/propsTable.csv
 stringtable,mp/prestigeNameTable.csv
-stringtable,mp/prestigeResetTable.csv
-stringtable,mp/prestigeResetFastTable.csv
-rawfile,mp/prestigeReset.cfg
+stringtable,mp/resetStatsTable.csv
+stringtable,mp/prestigeStatsTable.csv
+rawfile,mp/prestigeUnlock.cfg
 stringtable,mp/rankIconTable.csv
 stringtable,mp/rankTable.csv
 

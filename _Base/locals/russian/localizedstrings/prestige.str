@@ -80,4 +80,7 @@ LANG_RUSSIAN     "Пожалуйста, подождите другого игрока."
 REFERENCE        RESUME
 LANG_RUSSIAN     "Ваша разблокировка престижа будет продолжена."
 
+REFERENCE        PENDING
+LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы начать новый престиж."
+
 ENDMARKER

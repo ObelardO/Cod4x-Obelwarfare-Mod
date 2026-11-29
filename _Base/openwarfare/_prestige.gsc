@@ -7,21 +7,16 @@ init()
 {
 	level.scr_prestige_enable = getdvarx( "scr_prestige_enable", "int", 1, 0, 1 );
 
-	level thread addNewEvent( "onPlayerConnected", ::onPlayerConnected );
-
 	if ( !level.scr_prestige_enable || ( !level.rankedMatch && level.scr_server_rank_type != 2 ) )
 		return;
 
-	level.scr_prestige_fast_reset = getdvarx( "scr_prestige_fast_reset", "int", 0, 0, 1 );
-	level.scr_prestige_resume_mode = getdvarx( "scr_prestige_resume_mode", "int", 1, 0, 1 );
-
 	precacheString( &"PRESTIGE_KILLFEED" );
-	precacheString( &"PRESTIGE_RESUME" );
+	precachePrestigeTitles();
 
-	initPrestigeLevelData();
+	level thread addNewEvent( "onPlayerConnected", ::onPlayerConnected );
 }
 
-initPrestigeLevelData()
+precachePrestigeTitles()
 {
 	prestigeId = 1;
 
@@ -36,183 +31,90 @@ initPrestigeLevelData()
 	}
 
 	assertex( prestigeId > 1, "mp/prestigeNameTable.csv has no rows" );
-
-	level.prestige = spawnStruct();
-	level.prestige.statSetsTotal = processPrestigeResetData( false, "mp/prestigeResetTable.csv" );
-	level.prestige.pending = [];
-	level.prestige.isUnlockingInProgress = false;
-	level.prestige.unlockingPlayer = undefined;
 }
 
 onPlayerConnected()
 {
-	// level.prestige is created only when init kept prestige on. The client dvar survives disconnect.
-	if ( !isDefined( level.prestige ) )
-	{
-		self setClientDvar( "ui_prestige_lock", "1" );
-		return;
-	}
-
-	self initPrestigePlayerData();
-	self setClientDvars( "ui_prestige_fast", level.scr_prestige_fast_reset, "ui_prestige_lock", self getPrestigeClientLock(), "ui_prestige_unlock_resumed", "0" );
-
 	self thread addNewEvent( "onMenuResponse", ::onPrestigeMenuResponse );
 	self thread addNewEvent( "onPlayerSpawned", ::onPlayerSpawned );
 
-	if ( level.scr_prestige_resume_mode && !level.scr_prestige_fast_reset )
-		self thread resumePrestigeUnlock();
+	self completeIngamePrestigeUnlock();
 }
 
 onPlayerSpawned()
 {
-	guid = self getGuid();
+	self endon( "disconnect" );
 
-	if ( !isDefined( guid ) || guid == "" )
+	if ( !isDefined( self.unlockedPrestigeId ) )
 		return;
 
-	if ( !isDefined( level.prestige.pending[guid] ) )
-		return;
+	self notifyPrestigeUnlocked();
+	self notifyPrestigeUnlockedToPlayer();
 
-	prestigeId = level.prestige.pending[guid];
-	level.prestige.pending[guid] = undefined;
-	self notifyPrestigeUnlockedToPlayer( prestigeId );
-}
-
-initPrestigePlayerData()
-{
-	self.prestige = spawnStruct();
-	self.prestige.isResuming = false;
-	self.prestige.statSetsChunks = 0;
-	self.prestige.statSetsCurrent = 0;
-	self.prestige.statSetsPercent = 0;
+	self.unlockedPrestigeId = undefined;
 }
 
 onPrestigeMenuResponse( menu, response )
 {
 	if ( response == "challenges_back" )
 	{
-		if ( self.prestige.isResuming )
-		{
-			self openMenu( "menu_challenges" );
-			self openMenu( "popup_prestige" );
-			self thread restorePrestigeResumeProgress();
-			return;
-		}
-
 		self closeMenu();
 		self closeInGameMenu();
-
-		if ( isDefined( self.pers["team"] ) && ( self.pers["team"] == "allies" || self.pers["team"] == "axis" ) )
-			self openMenu( game["menu_class"] );
+		self openPrestigeParentMenu();
 		return;
 	}
 
-	if ( response != "prestige_enter" )
-		return;
-
-	if ( self unlockPrestige() )
-		return;
-
-	self closeMenu();
-	self closeInGameMenu();
-	self setClientDvar( "ui_prestige_lock", self getPrestigeClientLock() );
+	if ( response == "prestige_enter" )
+		self thread startIngamePrestigeUnlock();
 }
 
-pacePrestigeResetData()
+startIngamePrestigeUnlock()
 {
-	self.prestige.statSetsChunks++;
+	self endon( "disconnect" );
 
-	// setStat and setClientDvar each send a reliable command when the value
-	// changes. More than 128 unacknowledged commands drops the client.
-	if ( self.prestige.statSetsChunks < 8 )
+	if ( isDefined( self.prestigeEnterStarted ) )
 		return;
 
-	self.prestige.statSetsChunks = 0;
-	wait 0.05;
-}
+	self.prestigeEnterStarted = true;
 
-informPrestigeResetProgress()
-{
-	progress = 0;
-
-	progress = int( ( self.prestige.statSetsCurrent * 100 ) / level.prestige.statSetsTotal );
-	if ( progress > 100 )
-		progress = 100;
-	if ( progress == self.prestige.statSetsPercent )
+	if ( !isDefined( self.pers["prestige"] ) || self.pers["prestige"] >= level.maxPrestige )
 		return;
 
-	self.prestige.statSetsPercent = progress;
-	self setClientDvar( "ui_prestige_pct", progress );
-	self pacePrestigeResetData();
+	if ( !isDefined( self.pers["rank"] ) || self.pers["rank"] != level.maxRank )
+		return;
+
+	// The menu already stored this id in stat 262. Keep the server copy in step, then let the cfg land before the drop.
+	self setStat( 262, self.pers["prestige"] + 1 );
+	self ExecClientCommand( "exec mp/prestigeUnlock.cfg" );
+	wait 1;
+	self ExecClientCommand( "reconnect" );
 }
 
-processPrestigeResetData( writeStats, tablePath )
+completeIngamePrestigeUnlock()
 {
-	row = 0;
-	total = 1;
-	statId = 0;
-	
-	statRangeMinRaw = "";
-	statRangeMaxRaw = "";
+	// 262 is the prestige id the client stored. 0 means this connect has nothing to finish.
+	prestigeId = self getStat( 262 );
+	if ( prestigeId == 0 )
+		return;
 
-	statRangeMin = 0;
-	statRangeMax = 0;
-	statValue = 0;
-
-	for ( ;; )
+	if ( prestigeId > level.maxPrestige )
 	{
-		statRangeMinRaw = tableLookup( tablePath, 0, row, 1 );
-		if ( !isDefined( statRangeMinRaw ) || statRangeMinRaw == "" )
-			break;
-
-		statRangeMaxRaw = tableLookup( tablePath, 0, row, 2 );
-		statRangeMin = int( statRangeMinRaw );
-		statValue = int( tableLookup( tablePath, 0, row, 3 ) );
-		
-		if ( !isDefined( statRangeMaxRaw ) || statRangeMaxRaw == "" )
-			statRangeMax = statRangeMin;
-		else
-			statRangeMax = int( statRangeMaxRaw );
-
-		if ( writeStats )
-		{
-			for ( statId = statRangeMin; statId <= statRangeMax; statId++ )
-				self setPrestigeResetData( statId, statValue );
-		}
-
-		total += statRangeMax - statRangeMin + 1;
-		row++;
+		self setStat( 262, 0 );
+		return;
 	}
 
-	assertex( row > 0, tablePath + " has no rows" );
-	return total;
+	self applyPrestigeRankStats( prestigeId );
+	self applyPrestigeLoadoutStats();
+
+	self setStat( 262, 0 );
+
+	self.unlockedPrestigeId = prestigeId;
 }
 
-setPrestigeResetData( statId, value )
-{
-	self setStat( statId, value );
-	self.prestige.statSetsCurrent++;
-	
-	self pacePrestigeResetData();
-	self informPrestigeResetProgress();
-}
 
-beginPrestigeUnlock()
+applyPrestigeRankStats( prestigeId )
 {
-	level.prestige.isUnlockingInProgress = true;
-	level.prestige.unlockingPlayer = self;
-	self thread clearPrestigeUnlockOnDisconnect();
-	setPrestigeClientLock( "1" );
-	self.prestige.statSetsChunks = 0;
-	self.prestige.statSetsCurrent = 0;
-	self.prestige.statSetsPercent = 0;
-	self setClientDvar( "ui_prestige_pct", "0" );
-}
-
-applyPrestigeIdentity( prestigeId )
-{
-	// Identity first. A drop during the later wipe keeps the new prestige and level 1.
-	self setPrestigeResetData( 2326, prestigeId );
+	self setStat( 2326, prestigeId );
 	self maps\mp\gametypes\_persistence::statSet( "minxp", maps\mp\gametypes\_rank::getRankInfoMinXp( 0 ) );
 	self maps\mp\gametypes\_persistence::statSet( "maxxp", maps\mp\gametypes\_rank::getRankInfoMaxXp( 0 ) );
 
@@ -225,134 +127,70 @@ applyPrestigeIdentity( prestigeId )
 		self setRank( 0, prestigeId );
 }
 
-runPrestigeWipe()
-{
-	self processPrestigeResetData( true, "mp/prestigeResetTable.csv" );
-	self notifyPrestigeUnlockedToPlayers( self.pers["prestige"] );
-
-	self.prestige.statSetsPercent = 100;
-	self setClientDvar( "ui_prestige_pct", "100" );
-	wait 0.75;
-}
-
-unlockPrestige()
+applyPrestigeLoadoutStats()
 {
 	self endon( "disconnect" );
 
-	if ( isDefined( level.intermission ) && level.intermission )
-		return false;
+	row = 0;
+	writes = 0;
+	statId = 0;
+	statRangeMin = 0;
+	statRangeMax = 0;
+	statValue = 0;
+	statRangeMinRaw = "";
+	statRangeMaxRaw = "";
 
-	if ( !isDefined( self.pers["prestige"] ) || self.pers["prestige"] >= level.maxPrestige )
-		return false;
-
-	if ( !isDefined( self.pers["rank"] ) || self.pers["rank"] != level.maxRank )
-		return false;
-
-	if ( level.prestige.isUnlockingInProgress )
-		return ( isDefined( level.prestige.unlockingPlayer ) && level.prestige.unlockingPlayer == self );
-
-	self beginPrestigeUnlock();
-	prestigeId = self.pers["prestige"] + 1;
-
-	if ( level.scr_prestige_fast_reset )
+	for ( ;; )
 	{
-		self applyPrestigeIdentity( prestigeId );
-		self processPrestigeResetData( true, "mp/prestigeResetFastTable.csv" );
-		self notifyPrestigeUnlockedToPlayers( prestigeId );
+		statRangeMinRaw = tableLookup( "mp/prestigeStatsTable.csv", 0, row, 1 );
+		if ( !isDefined( statRangeMinRaw ) || statRangeMinRaw == "" )
+			break;
 
-		self.prestige.statSetsPercent = 100;
-		self setClientDvar( "ui_prestige_pct", "100" );
+		statRangeMaxRaw = tableLookup( "mp/prestigeStatsTable.csv", 0, row, 2 );
+		statRangeMin = int( statRangeMinRaw );
+		statValue = int( tableLookup( "mp/prestigeStatsTable.csv", 0, row, 3 ) );
 
-		guid = self getGuid();
-		if ( isDefined( guid ) && guid != "" )
-			level.prestige.pending[guid] = prestigeId;
+		if ( !isDefined( statRangeMaxRaw ) || statRangeMaxRaw == "" )
+			statRangeMax = statRangeMin;
+		else
+			statRangeMax = int( statRangeMaxRaw );
 
-		self closeMenu();
-		self closeInGameMenu();
+		for ( statId = statRangeMin; statId <= statRangeMax; statId++ )
+		{
+			self setStat( statId, statValue );
+			writes++;
 
-		// The cfg uploads on reconnect. These writes must reach the client first.
-		wait 1;
+			// setStat sends a reliable command. More than 128 unacknowledged commands drops the client.
+			if ( writes < 8 )
+				continue;
 
-		self ExecClientCommand( "exec mp/prestigeReset.cfg" );
-		self releasePrestigeUnlock();
-		return true;
+			writes = 0;
+			wait 0.05;
+		}
+
+		row++;
 	}
 
-	// 2327 holds the new prestige id until the slow wipe finishes. Fast reset never writes it.
-	if ( level.scr_prestige_resume_mode )
-		self setStat( 2327, prestigeId );
-
-	self applyPrestigeIdentity( prestigeId );
-	self runPrestigeWipe();
-
-	if ( level.scr_prestige_resume_mode )
-		self setStat( 2327, 0 );
-
-	self releasePrestigeUnlock();
-	self closeMenu();
-	self closeInGameMenu();
-
-	// The promotion banner hides while a menu is open.
-	wait 0.2;
-	self notifyPrestigeUnlockedToPlayer( prestigeId );
-	return true;
+	assertex( row > 0, "mp/prestigeStatsTable.csv has no rows" );
 }
 
-resumePrestigeUnlock()
+openPrestigeParentMenu()
 {
-	self endon( "disconnect" );
-
-	prestigeId = self getStat( 2327 );
-	if ( prestigeId < 1 || prestigeId > level.maxPrestige )
-		return;
-
-	self iprintlnbold( &"PRESTIGE_RESUME" );
-
-	while ( level.prestige.isUnlockingInProgress )
-		wait 0.05;
-
-	self beginPrestigeUnlock();
-	// The progress popup swallows input. Other players still see the lock.
-	self setClientDvar( "ui_prestige_lock", "0" );
-	self closeMenu();
-	self closeInGameMenu();
-	self.prestige.isResuming = true;
-	self setClientDvars( "ui_prestige_unlock_resumed", "1", "ui_prestige_pct", "0" );
-	self openMenu( "menu_challenges" );
-	self openMenu( "popup_prestige" );
-	// Let the popup open and clear the bar before the wipe writes progress.
-	wait 0.05;
-
-	self applyPrestigeIdentity( prestigeId );
-	self runPrestigeWipe();
-
-	self setStat( 2327, 0 );
-	self.prestige.isResuming = false;
-	self setClientDvar( "ui_prestige_unlock_resumed", "0" );
-	self releasePrestigeUnlock();
-	self closeMenu();
-	self closeInGameMenu();
-
 	if ( isDefined( self.pers["team"] ) && ( self.pers["team"] == "allies" || self.pers["team"] == "axis" ) )
 		self openMenu( game["menu_class"] );
 	else
 		self openMenu( game["menu_team"] );
 }
 
-restorePrestigeResumeProgress()
+notifyPrestigeUnlocked()
 {
-	self endon( "disconnect" );
-
-	// Menu onOpen clears the bar. Put the current percent back once that has run.
-	wait 0.05;
-	if ( !self.prestige.isResuming )
-		return;
-
-	self setClientDvar( "ui_prestige_pct", self.prestige.statSetsPercent );
+	iprintln( &"PRESTIGE_KILLFEED", self, getPrestigeTitle( self.unlockedPrestigeId ) );
 }
 
-notifyPrestigeUnlockedToPlayer( prestigeId )
+notifyPrestigeUnlockedToPlayer()
 {
+	prestigeId = self.unlockedPrestigeId;
+
 	notifyData = spawnStruct();
 	notifyData.titleText = &"RANK_PROMOTED";
 	notifyData.notifyText = getPrestigeTitle( prestigeId );
@@ -363,51 +201,7 @@ notifyPrestigeUnlockedToPlayer( prestigeId )
 	self thread maps\mp\gametypes\_hud_message::notifyMessage( notifyData );
 }
 
-notifyPrestigeUnlockedToPlayers( prestigeId )
-{
-	iprintln( &"PRESTIGE_KILLFEED", self, getPrestigeTitle( prestigeId ) );
-}
-
 getPrestigeTitle( prestigeId )
 {
 	return tableLookupIString( "mp/prestigeNameTable.csv", 0, prestigeId, 1 );
-}
-
-getPrestigeClientLock()
-{
-	if ( level.prestige.isUnlockingInProgress )
-		return "1";
-
-	return "0";
-}
-
-setPrestigeClientLock( locked )
-{
-	for ( i = 0; i < level.players.size; i++ )
-	{
-		if ( isDefined( level.players[i] ) )
-			level.players[i] setClientDvar( "ui_prestige_lock", locked );
-	}
-}
-
-clearPrestigeUnlockOnDisconnect()
-{
-	self endon( "prestige_unlock_finished" );
-
-	self waittill( "disconnect" );
-
-	if ( !isDefined( level.prestige ) )
-		return;
-
-	level.prestige.isUnlockingInProgress = false;
-	level.prestige.unlockingPlayer = undefined;
-	setPrestigeClientLock( "0" );
-}
-
-releasePrestigeUnlock()
-{
-	self notify( "prestige_unlock_finished" );
-	level.prestige.isUnlockingInProgress = false;
-	level.prestige.unlockingPlayer = undefined;
-	setPrestigeClientLock( "0" );
 }
