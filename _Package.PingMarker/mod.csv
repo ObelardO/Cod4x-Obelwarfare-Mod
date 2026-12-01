@@ -5,8 +5,11 @@ localize,marker
 material,compass_ping
 material,waypoint_ping
 
+#Ping Marker: sounds
+sound,pingmarker,,all_mp
+
 #Ping Marker: scripts
 rawfile,scripts/_splashicons.gsc
 
 #Ping Marker: menus
-ui_mp/controls_multi_slot42.inc
+rawfile,ui_mp/includes/controls_multi_slot42.inc

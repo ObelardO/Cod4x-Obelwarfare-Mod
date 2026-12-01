@@ -14,15 +14,8 @@
 init()
 {
 	game["menu_team"] = "team_marinesopfor";
-	game["menu_class_allies"] = "class_marines";
-	game["menu_changeclass_allies"] = "changeclass_marines";
-	game["menu_initteam_allies"] = "initteam_marines";
-	game["menu_class_axis"] = "class_opfor";
-	game["menu_changeclass_axis"] = "changeclass_opfor";
-	game["menu_initteam_axis"] = "initteam_opfor";
 	game["menu_class"] = "class";
 	game["menu_changeclass"] = "changeclass";
-	game["menu_changeclass_offline"] = "changeclass_offline";
 	
 	if ( !level.console )
 	{
@@ -35,17 +28,11 @@ init()
 		// game summary menu file precache
 		game["menu_eog_main"] = "endofgame";
 
-		// menu names (do not precache since they are in game_summary_ingame which should be precached
-		game["menu_eog_unlock"] = "popup_unlock";
-		game["menu_eog_summary"] = "popup_summary";
-		game["menu_eog_unlock_page1"] = "popup_unlock_page1";
-		game["menu_eog_unlock_page2"] = "popup_unlock_page2";
+		// The page cards are opened from this shell, so they do not take a precache slot.
+		game["menu_eog_unlock"] = "popup_eog";
 
 		precacheMenu(game["menu_eog_main"]);
 		precacheMenu(game["menu_eog_unlock"]);
-		precacheMenu(game["menu_eog_summary"]);
-		precacheMenu(game["menu_eog_unlock_page1"]);
-		precacheMenu(game["menu_eog_unlock_page2"]);
 
 	}
 	else
@@ -57,12 +44,6 @@ init()
 		if(level.splitscreen)
 		{
 			game["menu_team"] += "_splitscreen";
-			game["menu_class_allies"] += "_splitscreen";
-			game["menu_changeclass_allies"] += "_splitscreen";
-			game["menu_class_axis"] += "_splitscreen";
-			game["menu_changeclass_axis"] += "_splitscreen";
-			game["menu_class"] += "_splitscreen";
-			game["menu_changeclass"] += "_splitscreen";
 			game["menu_controls"] += "_splitscreen";
 			game["menu_options"] += "_splitscreen";
 			game["menu_leavegame"] += "_splitscreen";
@@ -75,15 +56,8 @@ init()
 
 	precacheMenu("scoreboard");
 	precacheMenu(game["menu_team"]);
-	precacheMenu(game["menu_class_allies"]);
-	precacheMenu(game["menu_changeclass_allies"]);
-	precacheMenu(game["menu_initteam_allies"]);
-	precacheMenu(game["menu_class_axis"]);
-	precacheMenu(game["menu_changeclass_axis"]);
 	precacheMenu(game["menu_class"]);
 	precacheMenu(game["menu_changeclass"]);
-	precacheMenu(game["menu_initteam_axis"]);
-	precacheMenu(game["menu_changeclass_offline"]);
 	precacheString( &"MP_HOST_ENDED_GAME" );
 	precacheString( &"MP_HOST_ENDGAME_RESPONSE" );
 	
@@ -120,14 +94,10 @@ onMenuResponse()
 
 			if ( level.console )
 			{
-				if( menu == game["menu_changeclass"] || menu == game["menu_changeclass_offline"] || menu == game["menu_team"] || menu == game["menu_controls"] )
+				if( menu == game["menu_changeclass"] || menu == game["menu_team"] || menu == game["menu_controls"] )
 				{
-//					assert(self.pers["team"] == "allies" || self.pers["team"] == "axis");
-
-					if( self.pers["team"] == "allies" )
-						self openMenu( game["menu_class_allies"] );
-					if( self.pers["team"] == "axis" )
-						self openMenu( game["menu_class_axis"] );
+					if( self.pers["team"] == "allies" || self.pers["team"] == "axis" )
+						self openMenu( game["menu_class"] );
 				}
 			}
 			continue;
@@ -147,27 +117,13 @@ onMenuResponse()
 			self openMenu(game["menu_team"]);
 		}
 
-		if(response == "changeclass_marines" )
+		if( response == "changeclass_marines" || response == "changeclass_opfor" )
 		{
 			self closeMenu();
 			self closeInGameMenu();
-			self openMenu( game["menu_changeclass_allies"] );
+			self openMenu( self maps\mp\gametypes\_globallogic::getChangeClassMenu() );
 			continue;
 		}
-
-		if(response == "changeclass_opfor" )
-		{
-			self closeMenu();
-			self closeInGameMenu();
-			self openMenu( game["menu_changeclass_axis"] );
-			continue;
-		}
-
-		if(response == "changeclass_marines_splitscreen" )
-			self openMenu( "changeclass_marines_splitscreen" );
-
-		if(response == "changeclass_opfor_splitscreen" )
-			self openMenu( "changeclass_opfor_splitscreen" );
 
 		// rank update text options
 		if(response == "xpTextToggle")
@@ -266,7 +222,7 @@ onMenuResponse()
 				break;
 			}
 		}	// the only responses remain are change class events
-		else if( menu == game["menu_changeclass"] || menu == game["menu_changeclass_offline"] )
+		else if( menu == game["menu_changeclass"] )
 		{
 			if ( !isDefined( level.cacIngame ) )
 			{	

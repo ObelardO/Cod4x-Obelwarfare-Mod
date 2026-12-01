@@ -173,6 +173,23 @@ onPlayerConnect()
 		player.pers["rankxp"] = player maps\mp\gametypes\_persistence::statGet( "rankxp" );
 		
 		prestigeId = 0;
+		if ( level.rankedMatch || level.scr_server_rank_type == 2 )
+		{
+			prestigeId = player getStat( 2326 );
+			if ( prestigeId < 0 )
+				prestigeId = 0;
+			if ( prestigeId > level.maxPrestige )
+				prestigeId = level.maxPrestige;
+
+			// Old ranks 55-64 stored XP past Commander. Sit those players on the level-55 cap
+			// so the prestige button, which compares XP to that exact value, can appear.
+			maxRankXp = getRankInfoMaxXp( level.maxRank );
+			if ( player.pers["rankxp"] > maxRankXp )
+			{
+				player.pers["rankxp"] = maxRankXp;
+				player maps\mp\gametypes\_persistence::statSet( "rankxp", maxRankXp );
+			}
+		}
 		player.pers["prestige"] = prestigeId;
 		
 		rankId = player getRankForXp( player getRankXP() );
@@ -195,7 +212,8 @@ onPlayerConnect()
 			assertex( isdefined(player.cur_rankNum), "rank: "+ rankId + " does not have an index, check mp/ranktable.csv" );
 			player setStat( 251, player.cur_rankNum );
 			player setStat( 252, player.cur_rankNum );
-			player setStat( 2326, 0 );
+			player setStat( 2326, prestigeId );
+			player openCustomClassSlots();
 				
 			// resetting unlockable vars
 			if ( !isDefined( player.pers["unlocks"] ) )
@@ -554,7 +572,7 @@ updateRank()
 	self logString( "promoted from " + oldRank + " to " + newRankId + " timeplayed: " + self maps\mp\gametypes\_persistence::statGet( "time_played_total" ) );		
 
 	if ( level.gametype != "gg" )
-		self setRank( newRankId );
+		self setRank( newRankId, self.pers["prestige"] );
 		
 	return true;
 }
@@ -654,7 +672,10 @@ unlockPage( in_page )
 			self.pers["unlocks"]["page"] = 1;
 		}
 		if( self.pers["unlocks"]["page"] == 2 )
+		{
 			self setClientDvar( "player_unlock_page", "3" );
+			self.pers["unlocks"]["page"] = 3;
+		}
 	}
 	else if( in_page == 2 )
 	{
@@ -664,8 +685,11 @@ unlockPage( in_page )
 			self.pers["unlocks"]["page"] = 2;
 		}
 		if( self.pers["unlocks"]["page"] == 1 )
-			self setClientDvar( "player_unlock_page", "3" );	
-	}		
+		{
+			self setClientDvar( "player_unlock_page", "3" );
+			self.pers["unlocks"]["page"] = 3;
+		}
+	}
 }
 
 // unlocks weapon
@@ -694,6 +718,10 @@ unlockWeapon( refString )
 // unlocks perk
 unlockPerk( refString )
 {
+	// Rank table uses ";" for an empty perk cell. That is not a perk.
+	if ( refString == ";" )
+		return;
+
 	assert( isDefined( refString ) && refString != "" );
 
 	stat = int( tableLookup( "mp/statstable.csv", 4, refString, 1 ) );
@@ -936,6 +964,9 @@ unlockChallengeGroup( refString )
 
 unlockFeature( refString )
 {
+	if ( refString == ";" )
+		return;
+
 	assert( isDefined( refString ) && refString != "" );
 
 	stat = int( tableLookup( "mp/statstable.csv", 4, refString, 1 ) );
@@ -947,6 +978,9 @@ unlockFeature( refString )
 		self setStat( 200, 1 );
 
 	self setStat( stat, 2 ); // 2 is binary mask for newly unlocked
+
+	if ( refString == "feature_cac" )
+		self openCustomClassSlots();
 	
 	if ( refString == "feature_challenges" )
 	{
@@ -959,6 +993,23 @@ unlockFeature( refString )
 	self setClientDvar( "player_unlockfeatures", self.pers["unlocks"]["feature"] );
 	
 	self unlockPage( 2 );
+}
+
+
+// Pause menu shows slots 2-5 only after these stats are set. Stock writes them on the class click.
+openCustomClassSlots()
+{
+	if ( self getStat( 260 ) < 1 )
+		return;
+
+	if ( self getStat( 210 ) < 1 )
+		self setStat( 210, 1 );
+	if ( self getStat( 220 ) < 1 )
+		self setStat( 220, 1 );
+	if ( self getStat( 230 ) < 1 )
+		self setStat( 230, 1 );
+	if ( self getStat( 240 ) < 1 )
+		self setStat( 240, 1 );
 }
 
 
@@ -1150,8 +1201,8 @@ incRankXP( amount )
 	xp = self getRankXP();
 	newXp = (xp + amount);
 
-	if ( self.pers["rank"] == level.maxRank && newXp >= getRankInfoMaxXP( level.maxRank ) )
-		newXp = getRankInfoMaxXP( level.maxRank ) - 1;
+	if ( self.pers["rank"] == level.maxRank && newXp >= getRankInfoMaxXp( level.maxRank ) )
+		newXp = getRankInfoMaxXp( level.maxRank );
 
 	self.pers["rankxp"] = newXp;
 	self maps\mp\gametypes\_persistence::statSet( "rankxp", newXp );

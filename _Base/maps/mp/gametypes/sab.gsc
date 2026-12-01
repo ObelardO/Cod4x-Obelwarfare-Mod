@@ -47,7 +47,7 @@ main()
 	// Syntax is getdvarx( dvarname, dvartype, dvardefault, minValue, maxValue )
 	level.scr_sab_show_bomb_carrier = getdvarx( "scr_sab_show_bomb_carrier", "int", 0, 0, 2  );
 	level.scr_sab_scoreboard_bomb_carrier = getdvarx( "scr_sab_scoreboard_bomb_carrier", "int", 1, 0, 1 );
-	level.scr_sab_suddendeath_show_enemies = getdvarx( "scr_sab_suddendeath_show_enemies", "int", 1, 0, 1 );
+	level.scr_sab_suddendeath_show_enemies = getdvarx( "scr_sab_suddendeath_show_enemies", "int", 1, 0, 2 );
 	level.scr_sab_suddendeath_timelimit = getdvarx( "scr_sab_suddendeath_timelimit", "int", 90, 0, 600 );
 	level.scr_sab_show_briefcase = getdvarx( "scr_sab_show_briefcase", "int", 1, 0, 1 );
 	level.scr_sab_planting_sound = getdvarx( "scr_sab_planting_sound", "int", 1, 0, 1 );
@@ -71,6 +71,7 @@ main()
 		level.onTimeLimit = ::onTimeLimit;
 		level.onDeadEvent = ::onDeadEvent;
 		level.onRoundSwitch = ::onRoundSwitch;
+		level.onRemoveObjectives = ::onRemoveObjectives;
 
 		level.endGameOnScoreLimit = false;
 
@@ -84,6 +85,7 @@ main()
 		level.onSpawnPlayer = ::onSpawnPlayer;
 		level.onEndGame = ::onEndGame;
 		level.onTimeLimit = ::onTimeLimit; //?
+		level.onRemoveObjectives = ::onRemoveObjectives;
 
 
 		level.endGameOnScoreLimit = false;
@@ -269,15 +271,16 @@ onOvertime()
 		level.players[index] notify("force_spawn");
 		level.players[index] thread maps\mp\gametypes\_hud_message::oldNotifyMessage( &"MP_SUDDEN_DEATH", &"MP_NO_RESPAWN", undefined, (1, 0, 0), "mp_last_stand" );
 
-		if ( level.scr_sab_suddendeath_show_enemies == 1 ) {
+		if ( level.scr_sab_suddendeath_show_enemies != 0 ) {
 			level.players[index] setClientDvars("cg_deadChatWithDead", 1,
 								"cg_deadChatWithTeam", 0,
 								"cg_deadHearTeamLiving", 0,
 								"cg_deadHearAllLiving", 0,
-								"cg_everyoneHearsEveryone", 0,
-								"g_compassShowEnemies", 1 );
+								"cg_everyoneHearsEveryone", 0 );
 		}
 	}
+
+	enableEnemyRadarDisplay( level.scr_sab_suddendeath_show_enemies );
 
 	if ( level.scr_sab_suddendeath_timelimit > 0 ) {
 		waitTime = 0;
@@ -378,13 +381,13 @@ onSpawnPlayer()
 		if ( isDefined( hintMessage ) )
 			self thread maps\mp\gametypes\_hud_message::hintMessage( hintMessage );
 
-		if ( level.scr_sab_suddendeath_show_enemies == 1 ) {
+		if ( level.scr_sab_suddendeath_show_enemies != 0 ) {
 			self setClientDvars("cg_deadChatWithDead", 1,
 								"cg_deadChatWithTeam", 0,
 								"cg_deadHearTeamLiving", 0,
 								"cg_deadHearAllLiving", 0,
-								"cg_everyoneHearsEveryone", 0,
-								"g_compassShowEnemies", 1 );
+								"cg_everyoneHearsEveryone", 0 );
+			self enablePlayerEnemyRadarDisplay( level.scr_sab_suddendeath_show_enemies );
 		}
 	}
 
@@ -407,6 +410,7 @@ sabotage()
 {
 	level.bombPlanted = false;
 	level.bombExploded = false;
+	level.bombFuseAborted = 0;
 
 	trigger = getEnt( "sab_bomb_pickup_trig", "targetname" );
 	if ( !isDefined( trigger ) )
@@ -742,14 +746,31 @@ bombPlanted( destroyedObj, team )
 	setGameEndTime( int( getTime() + (level.bombTimer * 1000) ) );
 
 	destroyedObj.visuals[0] thread maps\mp\gametypes\_globallogic::playTickingSound();
+	level.tickingObject = destroyedObj.visuals[0];
 
 	starttime = gettime();
-	bombTimerWait();
+	endTime = gettime() + ( level.bombTimer * 1000 );
+	while ( 1 )
+	{
+		if ( level.bombFuseAborted == 1 )
+			break;
+
+		if ( level.bombPlanted == 0 )
+			break;
+
+		if ( level.gameEnded == 1 )
+			break;
+
+		if ( gettime() >= endTime )
+			break;
+
+		wait 0.05;
+	}
 
 	setDvar( "ui_bomb_timer", 0 );
 	destroyedObj.visuals[0] maps\mp\gametypes\_globallogic::stopTickingSound();
 
-	if ( !level.bombPlanted )
+	if ( level.bombPlanted == 0 || level.bombFuseAborted == 1 || level.gameEnded == 1 )
 	{
 		if ( level.hotPotato )
 		{
@@ -806,14 +827,6 @@ playSoundinSpace( alias, origin )
 }
 
 
-bombTimerWait()
-{
-	level endon("bomb_defused");
-	level endon("game_ended");
-	wait level.bombTimer;
-}
-
-
 resetBombsite()
 {
 	self maps\mp\gametypes\_gameobjects::allowUse( "enemy" );
@@ -853,7 +866,48 @@ bombDefused( object )
 	if ( !level.inOvertime )
 		level.timeLimitOverride = false;
 
+	if ( isDefined( level.tickingObject ) )
+		level.tickingObject maps\mp\gametypes\_globallogic::stopTickingSound();
+
 	level notify("bomb_defused");
+}
+
+
+onRemoveObjectives()
+{
+	abortPlantedBomb();
+
+	if ( !level.inOvertime )
+		level.timeLimitOverride = false;
+
+	level.sabBomb maps\mp\gametypes\_gameobjects::disableObject();
+
+	if ( isDefined( level.bombZones ) )
+	{
+		level.bombZones["allies"] maps\mp\gametypes\_gameobjects::disableObject();
+		level.bombZones["axis"] maps\mp\gametypes\_gameobjects::disableObject();
+	}
+}
+
+
+abortPlantedBomb()
+{
+	if ( !isDefined( level.bombPlanted ) )
+		return;
+
+	if ( level.bombPlanted == 0 )
+		return;
+
+	// Do not notify bomb_defused: in CoD4 that can complete the fuse wait
+	// as if the timer expired instead of killing bombPlanted().
+	level.bombFuseAborted = 1;
+	level.bombPlanted = 0;
+
+	if ( isDefined( level.tickingObject ) )
+		level.tickingObject maps\mp\gametypes\_globallogic::stopTickingSound();
+
+	setDvar( "ui_bomb_timer", 0 );
+	maps\mp\gametypes\_globallogic::resumeTimer();
 }
 
 

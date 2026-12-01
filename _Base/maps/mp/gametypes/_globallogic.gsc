@@ -74,8 +74,8 @@ init()
 	setDvar( "g_antilag", getdvarx( "scr_antilag", "int", 0, 0, 1 ) );
 	
 	// Set mod name and version
-	setDvar( "_Mod", "ObelWarfare Mod", true );
-	setDvar( "_ModVer", "v6.616 (RU)", true );
+	setDvar( "_Mod", "Legacy Mod", true );
+	setDvar( "_ModVer", "v4.11 (RU)", true );
 
 	// Make a health check of the server
 	//level thread openwarfare\_servercheck::init();
@@ -233,6 +233,7 @@ SetupCallbacks()
 	level.onScoreLimit = ::default_onScoreLimit;
 	level.onDeadEvent = ::default_onDeadEvent;
 	level.onOneLeftEvent = ::default_onOneLeftEvent;
+	level.onRemoveObjectives = ::blank;
 	level.giveTeamScore = ::giveTeamScore;
 	level.givePlayerScore = ::givePlayerScore;
 	level.getTeamKillScore = ::default_getTeamKillScore;
@@ -255,6 +256,10 @@ SetupCallbacks()
 	level.onEndGameMapVote = ::blank;
 
 	level.autoassign = ::menuAutoAssign;
+	level.pickAutoAssignTeam = ::pickAutoAssignTeam;
+	level.getTeamBalance = maps\mp\gametypes\_teams::getTeamBalance;
+	level.balanceTeams = maps\mp\gametypes\_teams::balanceMostRecent;
+	level.getLateJoinerLives = ::getLateJoinerLives;
 	level.spectator = ::menuSpectator;
 	level.class = ::menuClass;
 	level.allies = ::menuAllies;
@@ -705,6 +710,11 @@ matchStartTimer()
 
 	visionSetNaked( GetNakedVision(), 2.0 );
 
+	fadeHudElem( matchStartText, 0.5 );
+	fadeHudElem( matchStartTimer, 0.5 );
+	fadeHudElem( game["matchReadyUpText"], 0.5 );
+	wait ( 0.5 );
+
 	matchStartTimer destroyElem();
 	matchStartText destroyElem();
 
@@ -737,6 +747,9 @@ spawnPlayer()
 		self.sessionteam = "none";
 
 	hadSpawned = self.hasSpawned;
+
+	if ( !hadSpawned && !level.inPrematchPeriod && level.numLives )
+		self.pers["lives"] = self [[level.getLateJoinerLives]]();
 
 	self.sessionstate = "playing";
 	self.spectatorclient = -1;
@@ -804,6 +817,9 @@ spawnPlayer()
 			}
 		}
 	}
+
+	if ( isDefined( level.enemyRadarDisplayMode ) )
+		self enablePlayerEnemyRadarDisplay( level.enemyRadarDisplayMode );
 	
 	if ( level.inReadyUpPeriod ) {
 		// Check if we need to disable the weapons
@@ -1382,6 +1398,8 @@ endGame( winner, endReasonText )
 		}
 	}
 
+	disableEnemyRadarDisplay();
+
 	//BEGIN_REGION: ROUND ENDING  
     game["roundsplayed"]++;
     
@@ -1678,28 +1696,71 @@ endGame( winner, endReasonText )
 		return;
 	}
 
-	if ( ( level.rankedMatch || level.scr_server_rank_type == 2 ) || level.scr_endofgame_stats_enable == 1 ) {
-		if ( level.scr_endofgame_stats_enable == 1 ) {
-			wait (1.0);
-		}
-		
-		// popup for game summary
+	// Ranked servers are scr_server_rank_type 0 (level.rankedMatch) and type 2.
+	isRankedServer = ( level.rankedMatch || level.scr_server_rank_type == 2 );
+	showStats = ( isDefined( level.scr_endofgame_stats_enable ) && level.scr_endofgame_stats_enable == 1 );
+	showUnlocks = ( isDefined( level.scr_endofgame_unlocks_enable ) && level.scr_endofgame_unlocks_enable == 1 && isRankedServer && isDefined( game["menu_eog_unlock"] ) );
+
+	// One fixed intermission. Map voting starts its own clock afterwards.
+	mapVoteWillRun = isDefined( level.onEndGameMapVote ) && ( !isDefined( game["skip_final_map_voting"] ) || !game["skip_final_map_voting"] );
+	thread timeLimitClock_Intermission( level.scr_intermission_time, !mapVoteWillRun );
+
+	players = level.players;
+	for ( index = 0; index < players.size; index++ )
+	{
+		players[index] eogFillPageChain( showStats, showUnlocks );
+	}
+
+	if ( showStats && level.scr_intermission_time > 0 ) {
+		menuDelay = 1.0;
+		if ( menuDelay > level.scr_intermission_time )
+			menuDelay = level.scr_intermission_time;
+
+		if ( menuDelay > 0 )
+			wait( menuDelay );
+
+		players = level.players;
+		for ( index = 0; index < players.size; index++ )
+			players[index] openMenu( game["menu_eog_unlock"] );
+
+		if ( level.scr_intermission_time - menuDelay > 0 )
+			wait( level.scr_intermission_time - menuDelay );
+	} else if ( showUnlocks && level.scr_intermission_time > 0 ) {
 		players = level.players;
 		for ( index = 0; index < players.size; index++ )
 		{
 			player = players[index];
-			
-			if ( level.scr_endofgame_stats_enable == 1 ) {
-				player openMenu( game["menu_eog_stats"] );
-			} else {
-				player openMenu( game["menu_eog_unlock"] );
-			}
-		}
-	}
-	//END_REGION: MATCH ENDING 
 
-	thread timeLimitClock_Intermission( level.scr_intermission_time, ( level.scr_amvs_enable == 0 || game["skip_final_map_voting"] ) );
-	wait (level.scr_intermission_time);
+			if ( isDefined( player.pers["unlocks"] ) && isDefined( player.pers["unlocks"]["page"] ) && player.pers["unlocks"]["page"] != 0 )
+				player openMenu( game["menu_eog_unlock"] );
+		}
+
+		wait( level.scr_intermission_time );
+	} else if ( level.scr_intermission_time > 0 ) {
+		wait( level.scr_intermission_time );
+	}
+
+	// Drop the page chain before closing, so a close does not open the next unlock page or the summary.
+	players = level.players;
+	for ( index = 0; index < players.size; index++ )
+	{
+		players[index] eogClearPageChain();
+	}
+
+	wait( 0.05 );
+
+	for ( closePass = 0; closePass < 3; closePass++ )
+	{
+		players = level.players;
+		for ( index = 0; index < players.size; index++ )
+		{
+			players[index] closeMenu();
+			players[index] closeInGameMenu();
+		}
+
+		wait( 0.05 );
+	}
+	//END_REGION: MATCH ENDING
 
 	//Keep playing on this map while fast restarts limit not reached
 	if ( level.scr_eog_fastrestart != 0 ) {	
@@ -2175,7 +2236,7 @@ registerNumLivesDvar( dvarString, defaultValue, minValue, maxValue )
 }
 
 
-getAverageNumlives()
+getLateJoinerLives()
 {
 	totalLives = 0;
 	numPlayers = 0;
@@ -2202,6 +2263,12 @@ getAverageNumlives()
 		return 1;
 
 	return getValueInRange( int( totalLives / numPlayers ) + 1, 1, level.numLives );
+}
+
+
+getAverageNumlives()
+{
+	return getLateJoinerLives();
 }
 
 
@@ -2263,6 +2330,31 @@ updateGameTypeDvars()
 }
 
 
+pickAutoAssignTeam()
+{
+	teams[0] = "allies";
+	teams[1] = "axis";
+	assignment = teams[randomInt(2)];
+	playerCounts = self maps\mp\gametypes\_teams::CountPlayers();
+
+	if ( playerCounts["allies"] == playerCounts["axis"] )
+	{
+		if ( getTeamScore( "allies" ) == getTeamScore( "axis" ) )
+			assignment = teams[randomInt(2)];
+		else if ( getTeamScore( "allies" ) < getTeamScore( "axis" ) )
+			assignment = "allies";
+		else
+			assignment = "axis";
+	}
+	else if ( playerCounts["allies"] < playerCounts["axis"] )
+		assignment = "allies";
+	else
+		assignment = "axis";
+
+	return assignment;
+}
+
+
 menuAutoAssign()
 {
 	teams[0] = "allies";
@@ -2297,28 +2389,7 @@ menuAutoAssign()
 		}
 
 		if ( assignment == "" || getDvarInt( "party_autoteams" ) == 0 )
-		{
-			playerCounts = self maps\mp\gametypes\_teams::CountPlayers();
-
-			// if teams are equal return the team with the lowest score
-			if ( playerCounts["allies"] == playerCounts["axis"] )
-			{
-				if( getTeamScore( "allies" ) == getTeamScore( "axis" ) )
-					assignment = teams[randomInt(2)];
-				else if ( getTeamScore( "allies" ) < getTeamScore( "axis" ) )
-					assignment = "allies";
-				else
-					assignment = "axis";
-			}
-			else if( playerCounts["allies"] < playerCounts["axis"] )
-			{
-				assignment = "allies";
-			}
-			else
-			{
-				assignment = "axis";
-			}
-		}
+			assignment = self [[level.pickAutoAssignTeam]]();
 
 		if ( assignment == self.pers["team"] && (self.sessionstate == "playing" || self.sessionstate == "dead") )
 		{
@@ -2375,7 +2446,7 @@ menuAutoAssign()
 
 	self beginClassChoice();
 
-	self setclientdvar( "g_scriptMainMenu", game[ "menu_class_" + self.pers["team"] ] );
+	self setclientdvar( "g_scriptMainMenu", game["menu_class"] );
 }
 
 
@@ -2410,17 +2481,12 @@ beginClassChoice( forceNewChoice )
 {
 	assert( self.pers["team"] == "axis" || self.pers["team"] == "allies" );
 
-	team = self.pers["team"];
-
 	if ( level.oldschool )
 	{
 		// skip class choice and just spawn.
 
 		self.pers["class"] = undefined;
 		self.class = undefined;
-
-		// open a menu that just sets the ui_team localvar
-		self openMenu( game[ "menu_initteam_" + team ] );
 
 		if ( self.sessionstate != "playing" && game["state"] == "playing" )
 			self thread [[level.spawnClient]]();
@@ -2430,21 +2496,22 @@ beginClassChoice( forceNewChoice )
 		return;
 	}
 
-	// menu_changeclass_team is the one where you choose one of the n classes to play as.
-	// menu_class_team is where you can choose to change your team, class, controls, or leave game.
-	self openMenu( game[ "menu_changeclass_" + team ] );
+	self openMenu( self getChangeClassMenu() );
+}
+
+getChangeClassMenu()
+{
+	if ( level.gametype == "hns" && self.pers["team"] == game["defenders"] )
+		return "changeclass_props";
+
+	return game["menu_changeclass"];
 }
 
 showMainMenuForTeam()
 {
 	assert( self.pers["team"] == "axis" || self.pers["team"] == "allies" );
 
-	team = self.pers["team"];
-
-	// menu_changeclass_team is the one where you choose one of the n classes to play as.
-	// menu_class_team is where you can choose to change your team, class, controls, or leave game.
-
-	self openMenu( game[ "menu_class_" + team ] );
+	self openMenu( game["menu_class"] );
 }
 
 menuAllies()
@@ -2493,7 +2560,7 @@ menuAllies()
 		else
 			self.sessionteam = "none";
 
-		self setclientdvar("g_scriptMainMenu", game["menu_class_allies"]);
+		self setclientdvar("g_scriptMainMenu", game["menu_class"]);
 
 		lpselfnum = self getEntityNumber();
 		lpselfname = self.name;
@@ -2557,7 +2624,7 @@ menuAxis()
 		else
 			self.sessionteam = "none";
 
-		self setclientdvar("g_scriptMainMenu", game["menu_class_axis"]);
+		self setclientdvar("g_scriptMainMenu", game["menu_class"]);
 
 		lpselfnum = self getEntityNumber();
 		lpselfname = self.name;
@@ -3097,6 +3164,12 @@ updateTeamStatus()
 
 	prof_end( "updateTeamStatus" );
 
+	if ( isDefined( level.gameBalance ) && level.gameBalance.active )
+	{
+		if ( !isDefined( level.gameBalance.rosterCount ) || level.playerCount["allies"] != level.gameBalance.rosterCount["allies"] || level.playerCount["axis"] != level.gameBalance.rosterCount["axis"] )
+			openwarfare\_gamebalance::onRosterChanged();
+	}
+
 	level updateGameEvents();
 }
 
@@ -3254,6 +3327,12 @@ resumeTimer()
 }
 
 
+removeObjectives()
+{
+	[[level.onRemoveObjectives]]();
+}
+
+
 startGame()
 {
 	level notify("prematch_start");
@@ -3278,6 +3357,7 @@ startGame()
 	}
 
 	prematchPeriod();
+	openwarfare\_gamebalance::onRoundStart();
 	level notify("prematch_over");
 
 	thread timeLimitClock();
@@ -3655,7 +3735,11 @@ TimeUntilSpawn( includeTeamkillDelay )
 		else if ( isDefined( game["_overtime"] ) )
 			respawnDelay = self openwarfare\_overtime::respawnDelay();
 		else
-			respawnDelay = getdvarx( "scr_" + level.gameType + "_playerrespawndelay", "float", 10, -1, 300 );
+		{
+			respawnDelay = openwarfare\_gamebalance::getRespawnDelay( self.pers["team"] );
+			if ( !isDefined( respawnDelay ) )
+				respawnDelay = getdvarx( "scr_" + level.gameType + "_playerrespawndelay", "float", 10, -1, 300 );
+		}
 
 		if ( level.hardcoreMode && !isDefined( result ) && !respawnDelay )
 			respawnDelay = 10.0;
@@ -4736,9 +4820,7 @@ forceSpawnPlayer()
 	}
 
 	if ( level.numLives )
-	{
-		self.pers["lives"] = getAverageNumlives();
-	}
+		self.pers["lives"] = self [[level.getLateJoinerLives]]();
 
 	self.waitingToSpawn = false;
 	self.waveSpawnIndex = undefined;
@@ -6741,4 +6823,79 @@ default_getNakedVision()
 getNakedVision()
 {
 	return [[level.getNakedVision]]();
+}
+
+eogPageMenu( pageId )
+{
+	if ( pageId == "stats" )
+		return "popup_eog_stats";
+	if ( pageId == "weapons" )
+		return "popup_eog_unlocks1";
+	if ( pageId == "perks" )
+		return "popup_eog_unlocks2";
+
+	return "popup_eog_rank";
+}
+
+eogFillPageChain( showStats, showUnlocks )
+{
+	closeCommand = "none";
+	next0 = closeCommand;
+	next1 = closeCommand;
+	next2 = closeCommand;
+	next3 = closeCommand;
+	next4 = closeCommand;
+
+	order = [];
+	if ( showStats )
+		order[ order.size ] = "stats";
+
+	if ( showUnlocks && isDefined( self.pers["unlocks"] ) && isDefined( self.pers["unlocks"]["page"] ) && self.pers["unlocks"]["page"] != 0 )
+	{
+		page = self.pers["unlocks"]["page"];
+
+		if ( page == 1 || page == 3 )
+			order[ order.size ] = "weapons";
+		if ( page == 2 || page == 3 )
+			order[ order.size ] = "perks";
+
+		order[ order.size ] = "rank";
+	}
+
+	if ( order.size > 0 )
+		next0 = eogPageMenu( order[0] );
+
+	for ( i = 0; i < order.size; i++ )
+	{
+		command = closeCommand;
+		if ( i + 1 < order.size )
+			command = eogPageMenu( order[ i + 1 ] );
+
+		if ( order[i] == "stats" )
+			next1 = command;
+		else if ( order[i] == "weapons" )
+			next2 = command;
+		else if ( order[i] == "perks" )
+			next3 = command;
+		else
+			next4 = command;
+	}
+
+	self setClientDvar( "ui_eog_next0", next0 );
+	self setClientDvar( "ui_eog_next1", next1 );
+	self setClientDvar( "ui_eog_next2", next2 );
+	self setClientDvar( "ui_eog_next3", next3 );
+	self setClientDvar( "ui_eog_next4", next4 );
+}
+
+eogClearPageChain()
+{
+	closeCommand = "none";
+
+	self setClientDvar( "ui_eog_next0", closeCommand );
+	self setClientDvar( "ui_eog_next1", closeCommand );
+	self setClientDvar( "ui_eog_next2", closeCommand );
+	self setClientDvar( "ui_eog_next3", closeCommand );
+	self setClientDvar( "ui_eog_next4", closeCommand );
+	self setClientDvar( "player_unlock_page", "0" );
 }

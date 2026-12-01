@@ -1,0 +1,80 @@
+VERSION          "1"
+CONFIG           "C:\trees\cod3\cod3\bin\StringEd.cfg"
+FILENOTES        ""
+
+REFERENCE        MODE
+LANG_RUSSIAN     "Престиж"
+
+REFERENCE        DESC
+LANG_RUSSIAN     "Сброс звания, оружий, перков и испытаний."
+
+REFERENCE        TITLE1
+LANG_RUSSIAN     "Предупреждение"
+
+REFERENCE        WARNING1
+LANG_RUSSIAN     "Получение нового престижного звания сбросит ваше звание и все достижения. Продолжить?"
+
+REFERENCE        TITLE2
+LANG_RUSSIAN     "Вы уверены?"
+
+REFERENCE        WARNING2
+LANG_RUSSIAN     "Вы потеряете всё оружие, модули, камуфляжи, перки, достижения и свои классы."
+
+REFERENCE        TITLE3
+LANG_RUSSIAN     "Последнее предупреждение"
+
+REFERENCE        ENTER
+LANG_RUSSIAN     "Да, получить престижное звание"
+
+REFERENCE        KILLFEED
+LANG_RUSSIAN     "^3&&1^7 получает престижное звание ^3&&2^7."
+
+REFERENCE        RECONNECT
+LANG_RUSSIAN     "Это нельзя отменить. Получить новое престижное звание? Вы будете переподключены к серверу во время разблокировки."
+
+REFERENCE        PENDING
+LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы начать новый престиж."
+
+REFERENCE        LOCK1
+LANG_RUSSIAN     "Вы достигли максимальный уровень престижа."
+
+REFERENCE        LOCK2
+LANG_RUSSIAN     "Сброс звания, оружий, перков и испытаний."
+
+REFERENCE        LOCK3
+LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы открыть престиж."
+
+REFERENCE        LOCK4
+LANG_RUSSIAN     "На этом сервере открытие престижа отключено."
+
+REFERENCE        NAME1
+LANG_RUSSIAN     "Престиж I: Младший лейтенант"
+
+REFERENCE        NAME2
+LANG_RUSSIAN     "Престиж II: Старший лейтенант"
+
+REFERENCE        NAME3
+LANG_RUSSIAN     "Престиж III: Капитан"
+
+REFERENCE        NAME4
+LANG_RUSSIAN     "Престиж IV: Майор"
+
+REFERENCE        NAME5
+LANG_RUSSIAN     "Престиж V: Подполковник"
+
+REFERENCE        NAME6
+LANG_RUSSIAN     "Престиж VI: Полковник"
+
+REFERENCE        NAME7
+LANG_RUSSIAN     "Престиж VII: Генерал-майор"
+
+REFERENCE        NAME8
+LANG_RUSSIAN     "Престиж VIII: Генерал-лейтенант"
+
+REFERENCE        NAME9
+LANG_RUSSIAN     "Престиж IX: Генерал"
+
+REFERENCE        NAME10
+LANG_RUSSIAN     "Престиж X: Главнокомандующий"
+
+ENDMARKER

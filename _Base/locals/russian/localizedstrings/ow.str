@@ -377,6 +377,9 @@ LANG_RUSSIAN "Уничтожайте всех других игроков"
 REFERENCE UAV_ON
 LANG_ENGLISH "UAV Активирован для всех"
 
+REFERENCE COMPASS_ON
+LANG_RUSSIAN "Враги отображаются на компасе"
+
 
 //******************************************************************************
 // maps/mp/gametypes/re.gsc
@@ -495,68 +498,6 @@ REFERENCE REMINDER
 LANG_RUSSIAN "Внимание..."
 
 
-//******************************************************************************
-// mp/rankTable.csv
-//******************************************************************************
-REFERENCE RANK_PRESTIGE1
-LANG_RUSSIAN "Prestige MGS."
-
-REFERENCE RANK_PRESTIGE2
-LANG_RUSSIAN "Prestige CSM."
-
-REFERENCE RANK_PRESTIGE3
-LANG_RUSSIAN "Prestige SMOTA."
-
-REFERENCE RANK_PRESTIGE4
-LANG_RUSSIAN "Prestige CWO."
-
-REFERENCE RANK_PRESTIGE5
-LANG_RUSSIAN "Prestige Lt."
-
-REFERENCE RANK_PRESTIGE6
-LANG_RUSSIAN "Prestige Maj."
-
-REFERENCE RANK_PRESTIGE7
-LANG_RUSSIAN "Prestige Col."
-
-REFERENCE RANK_PRESTIGE8
-LANG_RUSSIAN "Prestige CrSM."
-
-REFERENCE RANK_PRESTIGE9
-LANG_RUSSIAN "Prestige GOTA."
-
-REFERENCE RANK_PRESTIGE10
-LANG_RUSSIAN "Prestige SC."
-
-REFERENCE RANK_PRESTIGE1_FULL
-LANG_RUSSIAN "Prestige Master Gny. Sergeant"
-
-REFERENCE RANK_PRESTIGE2_FULL
-LANG_RUSSIAN "Prestige Command Sergeant Major"
-
-REFERENCE RANK_PRESTIGE3_FULL
-LANG_RUSSIAN "Prestige S.M.O.T.A."
-
-REFERENCE RANK_PRESTIGE4_FULL
-LANG_RUSSIAN "Prestige C.W.O."
-
-REFERENCE RANK_PRESTIGE5_FULL
-LANG_RUSSIAN "Prestige Lieutenant"
-
-REFERENCE RANK_PRESTIGE6_FULL
-LANG_RUSSIAN "Prestige Major"
-
-REFERENCE RANK_PRESTIGE7_FULL
-LANG_RUSSIAN "Prestige Colonel"
-
-REFERENCE RANK_PRESTIGE8_FULL
-LANG_RUSSIAN "Prestige C.S.M."
-
-REFERENCE RANK_PRESTIGE9_FULL
-LANG_RUSSIAN "Prestige G.O.T.A."
-
-REFERENCE RANK_PRESTIGE10_FULL
-LANG_RUSSIAN "Prestige Supreme Commander"
 
 
 //******************************************************************************
@@ -1070,6 +1011,12 @@ LANG_RUSSIAN "Стратегическая пауза окончена."
 REFERENCE STRATEGY_PERIOD_STARTED
 LANG_RUSSIAN "Стратегическая пауза."
 
+REFERENCE STRATEGY_ROUND
+LANG_RUSSIAN "Раунд &&1"
+
+REFERENCE STRATEGY_ROUND_LIMIT
+LANG_RUSSIAN "Раунд &&1 из &&2"
+
 REFERENCE PRESS_TO_BYPASS
 LANG_RUSSIAN "Нажмите^3 [{+activate}] ^7для готовности"
 
@@ -1307,7 +1254,7 @@ REFERENCE BROUGHT2UBY
 LANG_RUSSIAN "Важная информация:"
 
 REFERENCE SERVERPOWEREDBY
-LANG_RUSSIAN "ObelWarfare Mod"
+LANG_RUSSIAN "Legacy Mod"
 
 
 //******************************************************************************
@@ -1486,31 +1433,6 @@ LANG_RUSSIAN "Макс.пройдено"
 
 
 //******************************************************************************
-// ui_mp/scriptmenus/ow_cac_editor.menu
-//******************************************************************************
-REFERENCE CAC_CAMO
-LANG_RUSSIAN "Камуфляж"
-
-REFERENCE CAC_CLASS
-LANG_RUSSIAN "Выбрать класс"
-
-REFERENCE CAC_PRIMARY_ATTACHMENT
-LANG_RUSSIAN "Модуль"
-
-REFERENCE CAC_SECONDARY_ATTACHMENT
-LANG_RUSSIAN "Модуль"
-
-REFERENCE CAC_SIDE_ARM_ATTACHMENT
-LANG_RUSSIAN "Для Пистолета"
-
-REFERENCE CAC_SUBMIT
-LANG_RUSSIAN "Подтвердить изменения"
-
-REFERENCE CAC_TITLE
-LANG_RUSSIAN "Редактор Классов"
-
-
-//******************************************************************************
 // ui_mp/scriptmenus/team_marinesopfor.menu
 //******************************************************************************
 REFERENCE BROADCASTER
@@ -1522,6 +1444,26 @@ LANG_RUSSIAN "Коментатор"
 //******************************************************************************
 REFERENCE SERVER_INFO
 LANG_RUSSIAN "ИНФОРМАЦИЯ"
+
+
+//******************************************************************************
+// openwarfare/_teamassign.gsc
+//******************************************************************************
+REFERENCE AUTOBALANCE_SKILL_NOW
+LANG_RUSSIAN "Автобаланс команд по навыку"
+
+REFERENCE AUTOBALANCE_SKILL_SECONDS
+LANG_RUSSIAN "Автобаланс команд по навыку через &&1 сек."
+
+REFERENCE AUTOBALANCE_SKILL_NEXT_ROUND
+LANG_RUSSIAN "Команды будут сбалансированы по навыку в следующем раунде"
+
+
+//******************************************************************************
+// ui_mp/challenges.menu, ui_mp/scriptmenus/class.menu
+//******************************************************************************
+REFERENCE ACHIEVEMENTS
+LANG_RUSSIAN "Достижения"
 
 
 ENDMARKER
