@@ -23,20 +23,29 @@ LANG_ENGLISH     "You will lose all weapons, attachments, camouflages, perks, ch
 REFERENCE        TITLE3
 LANG_ENGLISH     "Enter Prestige Mode?"
 
-REFERENCE        WARNING3
-LANG_ENGLISH     "This cannot be undone. Enter Prestige Mode now?"
-
 REFERENCE        ENTER
 LANG_ENGLISH     "Enter Prestige"
 
-REFERENCE        ENTERING
-LANG_ENGLISH     "Entering Prestige"
-
-REFERENCE        RESETTING
-LANG_ENGLISH     "Resetting weapons, perks, challenges, and classes."
-
 REFERENCE        KILLFEED
 LANG_ENGLISH     "^3&&1^7 entered ^3&&2^7."
+
+REFERENCE        RECONNECT
+LANG_ENGLISH     "This cannot be undone. Enter Prestige Mode now? You will be reconnected to the server while unlocking."
+
+REFERENCE        PENDING
+LANG_ENGLISH     "Connect to the Legacy server to start your new prestige."
+
+REFERENCE        LOCK1
+LANG_ENGLISH     "You have reached the maximum prestige."
+
+REFERENCE        LOCK2
+LANG_ENGLISH     "Reset rank, weapons, perks, and challenges."
+
+REFERENCE        LOCK3
+LANG_ENGLISH     "Connect to the Legacy server to unlock prestige."
+
+REFERENCE        LOCK4
+LANG_ENGLISH     "Prestige unlocking is disabled on this server."
 
 REFERENCE        NAME1
 LANG_ENGLISH     "Prestige Master Gny. Sergeant"
@@ -67,20 +76,5 @@ LANG_ENGLISH     "Prestige G.O.T.A."
 
 REFERENCE        NAME10
 LANG_ENGLISH     "Prestige Supreme Commander"
-
-REFERENCE        MAX
-LANG_ENGLISH     "You have reached the maximum prestige."
-
-REFERENCE        RECONNECT
-LANG_ENGLISH     "This cannot be undone. Enter Prestige Mode now? You will be reconnected to the server while unlocking."
-
-REFERENCE        WAIT
-LANG_ENGLISH     "Please wait for the other player."
-
-REFERENCE        RESUME
-LANG_ENGLISH     "Your prestige unlock will continue."
-
-REFERENCE        PENDING
-LANG_ENGLISH     "Connect to the Legacy server to start your new prestige."
 
 ENDMARKER

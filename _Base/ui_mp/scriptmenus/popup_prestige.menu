@@ -65,21 +65,7 @@
 
 		#define PRESTIGE_STEP_CONFIRM ( localVarInt( ui_prestige_step ) == 3 )
 
-		// Main menu runs the cfg and stays. In a match the server runs the cfg, then reconnects.
 		#define PRESTIGE_COMMIT \
-			execNow "statGetInDvar 2326 ui_tempStorage"; \
-			execOnDvarIntValue ui_tempStorage 0 "statset 262 1"; \
-			execOnDvarIntValue ui_tempStorage 1 "statset 262 2"; \
-			execOnDvarIntValue ui_tempStorage 2 "statset 262 3"; \
-			execOnDvarIntValue ui_tempStorage 3 "statset 262 4"; \
-			execOnDvarIntValue ui_tempStorage 4 "statset 262 5"; \
-			execOnDvarIntValue ui_tempStorage 5 "statset 262 6"; \
-			execOnDvarIntValue ui_tempStorage 6 "statset 262 7"; \
-			execOnDvarIntValue ui_tempStorage 7 "statset 262 8"; \
-			execOnDvarIntValue ui_tempStorage 8 "statset 262 9"; \
-			execOnDvarIntValue ui_tempStorage 9 "statset 262 10"; \
-			execOnDvarIntValue cl_ingame 0 "exec mp/prestigeUnlock.cfg"; \
-			setDvar ui_tempStorage ""; \
 			scriptMenuResponse "prestige_enter"
 
 		#define PRESTIGE_POP_TITLE_VIS( title, visArg ) \

@@ -384,7 +384,6 @@ menufile,ui_mp/scriptmenus/popup_eog_stats.menu
 menufile,ui_mp/scriptmenus/popup_eog_unlocks1.menu
 menufile,ui_mp/scriptmenus/popup_eog_unlocks2.menu
 menufile,ui_mp/scriptmenus/popup_eog_rank.menu
-menufile,ui_mp/scriptmenus/popup_prestige.menu
 menufile,ui_mp/scriptmenus/popup_addfavorite.menu
 menufile,ui_mp/scriptmenus/scoreboard.menu
 menufile,ui_mp/scriptmenus/serverinfo.menu

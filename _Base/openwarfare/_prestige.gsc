@@ -6,14 +6,15 @@
 init()
 {
 	level.scr_prestige_enable = getdvarx( "scr_prestige_enable", "int", 1, 0, 1 );
+	level.prestigeEnabled = level.scr_prestige_enable && ( level.rankedMatch || level.scr_server_rank_type == 2 );
 
-	if ( !level.scr_prestige_enable || ( !level.rankedMatch && level.scr_server_rank_type != 2 ) )
+	level thread addNewEvent( "onPlayerConnected", ::onPlayerConnected );
+
+	if ( !level.prestigeEnabled )
 		return;
 
 	precacheString( &"PRESTIGE_KILLFEED" );
 	precachePrestigeTitles();
-
-	level thread addNewEvent( "onPlayerConnected", ::onPlayerConnected );
 }
 
 precachePrestigeTitles()
@@ -35,6 +36,11 @@ precachePrestigeTitles()
 
 onPlayerConnected()
 {
+	self setClientDvar( "ui_prestige_enable", level.scr_prestige_enable );
+
+	if ( !level.prestigeEnabled )
+		return;
+
 	self thread addNewEvent( "onMenuResponse", ::onPrestigeMenuResponse );
 	self thread addNewEvent( "onPlayerSpawned", ::onPlayerSpawned );
 
@@ -65,39 +71,38 @@ onPrestigeMenuResponse( menu, response )
 	}
 
 	if ( response == "prestige_enter" )
-		self thread startIngamePrestigeUnlock();
+	{
+		self startIngamePrestigeUnlock();
+	}
 }
 
 startIngamePrestigeUnlock()
 {
-	self endon( "disconnect" );
-
-	if ( isDefined( self.prestigeEnterStarted ) )
-		return;
-
-	self.prestigeEnterStarted = true;
-
 	if ( !isDefined( self.pers["prestige"] ) || self.pers["prestige"] >= level.maxPrestige )
+	{
 		return;
+	}
 
 	if ( !isDefined( self.pers["rank"] ) || self.pers["rank"] != level.maxRank )
+	{
 		return;
+	}
 
-	// The menu already stored this id in stat 262. Keep the server copy in step, then let the cfg land before the drop.
+	// Close the popup first. clientcmd cannot open while that menu is still up.
 	self setStat( 262, self.pers["prestige"] + 1 );
+
+	wait 0.05;
 	self ExecClientCommand( "exec mp/prestigeUnlock.cfg" );
-	wait 1;
-	self ExecClientCommand( "reconnect" );
 }
 
 completeIngamePrestigeUnlock()
 {
-	// 262 is the prestige id the client stored. 0 means this connect has nothing to finish.
+	// 262 is the prestige id the server stored. 0 means this connect has nothing to finish.
 	prestigeId = self getStat( 262 );
 	if ( prestigeId == 0 )
 		return;
 
-	if ( prestigeId > level.maxPrestige )
+	if ( prestigeId > level.maxPrestige || prestigeId != self getStat( 2326 ) + 1 )
 	{
 		self setStat( 262, 0 );
 		return;
@@ -133,42 +138,24 @@ applyPrestigeLoadoutStats()
 
 	row = 0;
 	writes = 0;
-	statId = 0;
-	statRangeMin = 0;
-	statRangeMax = 0;
-	statValue = 0;
-	statRangeMinRaw = "";
-	statRangeMaxRaw = "";
+	statIdRaw = "";
 
 	for ( ;; )
 	{
-		statRangeMinRaw = tableLookup( "mp/prestigeStatsTable.csv", 0, row, 1 );
-		if ( !isDefined( statRangeMinRaw ) || statRangeMinRaw == "" )
+		statIdRaw = tableLookup( "mp/prestigeStatsTable.csv", 0, row, 1 );
+		if ( !isDefined( statIdRaw ) || statIdRaw == "" )
 			break;
 
-		statRangeMaxRaw = tableLookup( "mp/prestigeStatsTable.csv", 0, row, 2 );
-		statRangeMin = int( statRangeMinRaw );
-		statValue = int( tableLookup( "mp/prestigeStatsTable.csv", 0, row, 3 ) );
-
-		if ( !isDefined( statRangeMaxRaw ) || statRangeMaxRaw == "" )
-			statRangeMax = statRangeMin;
-		else
-			statRangeMax = int( statRangeMaxRaw );
-
-		for ( statId = statRangeMin; statId <= statRangeMax; statId++ )
-		{
-			self setStat( statId, statValue );
-			writes++;
-
-			// setStat sends a reliable command. More than 128 unacknowledged commands drops the client.
-			if ( writes < 8 )
-				continue;
-
-			writes = 0;
-			wait 0.05;
-		}
-
+		self setStat( int( statIdRaw ), int( tableLookup( "mp/prestigeStatsTable.csv", 0, row, 2 ) ) );
+		writes++;
 		row++;
+
+		// setStat sends a reliable command. More than 128 unacknowledged commands drops the client.
+		if ( writes < 8 )
+			continue;
+
+		writes = 0;
+		wait 0.05;
 	}
 
 	assertex( row > 0, "mp/prestigeStatsTable.csv has no rows" );

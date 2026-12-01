@@ -23,20 +23,29 @@ LANG_RUSSIAN     "Вы потеряете всё оружие, модули, камуфляжи, перки, достижения 
 REFERENCE        TITLE3
 LANG_RUSSIAN     "Последнее предупреждение"
 
-REFERENCE        WARNING3
-LANG_RUSSIAN     "Это нельзя отменить. Получить новое престижное звание?"
-
 REFERENCE        ENTER
 LANG_RUSSIAN     "Да, получить престижное звание"
 
-REFERENCE        ENTERING
-LANG_RUSSIAN     "Сброс достижений..."
-
-REFERENCE        RESETTING
-LANG_RUSSIAN     "Сброс всех оружий, перков, испытаний и классов."
-
 REFERENCE        KILLFEED
 LANG_RUSSIAN     "^3&&1^7 получает престижное звание ^3&&2^7."
+
+REFERENCE        RECONNECT
+LANG_RUSSIAN     "Это нельзя отменить. Получить новое престижное звание? Вы будете переподключены к серверу во время разблокировки."
+
+REFERENCE        PENDING
+LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы начать новый престиж."
+
+REFERENCE        LOCK1
+LANG_RUSSIAN     "Вы достигли максимальный уровень престижа."
+
+REFERENCE        LOCK2
+LANG_RUSSIAN     "Сброс звания, оружий, перков и испытаний."
+
+REFERENCE        LOCK3
+LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы открыть престиж."
+
+REFERENCE        LOCK4
+LANG_RUSSIAN     "На этом сервере открытие престижа отключено."
 
 REFERENCE        NAME1
 LANG_RUSSIAN     "Престиж I: Младший лейтенант"
@@ -67,20 +76,5 @@ LANG_RUSSIAN     "Престиж IX: Генерал"
 
 REFERENCE        NAME10
 LANG_RUSSIAN     "Престиж X: Главнокомандующий"
-
-REFERENCE        MAX
-LANG_RUSSIAN     "Вы достигли максимальный уровень престижа."
-
-REFERENCE        RECONNECT
-LANG_RUSSIAN     "Это нельзя отменить. Получить новое престижное звание? Вы будете переподключены к серверу во время разблокировки."
-
-REFERENCE        WAIT
-LANG_RUSSIAN     "Пожалуйста, подождите другого игрока."
-
-REFERENCE        RESUME
-LANG_RUSSIAN     "Ваша разблокировка престижа будет продолжена."
-
-REFERENCE        PENDING
-LANG_RUSSIAN     "Подключитесь к серверу Legacy, чтобы начать новый престиж."
 
 ENDMARKER
