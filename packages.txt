@@ -4,12 +4,12 @@ CleanView
 EnhancedHud
 EnhancedNightVis
 //Event.Autumn
-//Event.Birthday
 //Event.Spring
 //Event.Victory
 //Event.Wedding
-//Event.Winter
+Event.Winter
 //Event.Xmas
+Event.Birthday
 FinalDuel
 FinalMapVoting
 IngameClassEditor
