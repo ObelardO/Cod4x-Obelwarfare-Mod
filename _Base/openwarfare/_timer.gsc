@@ -32,14 +32,21 @@ init()
 monitorTimeOuts()
 {
 	level endon("game_ended");
-	
+
+	// Snapshot real time so a timeout discards the actual elapsed milliseconds.
+	// wait(0.05) is only "at least one frame", so a fixed +50 lets the clock drift.
+	lastTime = gettime();
+
 	for (;;)
 	{
 		wait (0.05);
-		// Check if we are in timeout mode
+
+		now = gettime();
 		if ( level.inTimeoutPeriod )
-			level.timerDiscard += 50;
-	}	
+			level.timerDiscard += ( now - lastTime );
+
+		lastTime = now;
+	}
 }
 
 getTimePassed()
