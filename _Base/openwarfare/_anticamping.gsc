@@ -83,6 +83,15 @@ monitorPlayerCamping()
 		campingTime = openwarfare\_timer::getTimePassed() + level.scr_anti_camping_time * 1000;
 
 		while ( distanceMoved < level.scr_anti_camping_distance && campingTime > openwarfare\_timer::getTimePassed() ) {
+			// Frozen players cannot move. Hold the sample and keep the time still left on the window.
+			if ( level.inTimeoutPeriod ) {
+				remaining = campingTime - openwarfare\_timer::getTimePassed();
+				while ( level.inTimeoutPeriod )
+					wait (0.05);
+				campingTime = openwarfare\_timer::getTimePassed() + remaining;
+				continue;
+			}
+
 			distanceMoved = distance( oldPlayerPosition, self.origin );
 			wait (0.25);
 			if ( ( isDefined( self.interacting_with_objective ) && self.interacting_with_objective ) || ( isDefined( self.isVIP ) && self.isVIP ) || ( isDefined( self.isDefusing ) && self.isDefusing ) || ( isDefined( self.isPlanting ) && self.isPlanting ) || ( level.gametype == "ftag" && self.freezeTag["frozen"] ) )
