@@ -626,11 +626,20 @@ bleedPlayer( eInflictor, eAttacker, iDamage, iDFlags, sMeansOfDeath, sWeapon, vP
 	// Start the bleeding process until the player bandages himself or dies
 	while ( self.health > 0 && self.isBleeding && ( !isDefined( self.lastStand ) || !self.lastStand ) ) 
 	{
+		// A timeout must not deal a bleed tick. Resume the interval that was already running.
+		if ( openwarfare\_timeout::waitTimeout() )
+			continue;
+
 		self.health -= self.bleedingRate;
 
 		nextBleeding = openwarfare\_timer::getTimePassed() + level.scr_healthsystem_bleeding_enable * 1000;
 		while ( self.health > 0 && self.isBleeding && nextBleeding > openwarfare\_timer::getTimePassed() )
+		{
+			if ( openwarfare\_timeout::waitTimeout() )
+				continue;
+
 			wait (0.05);
+		}
 	}
 
 	// Hide the bleeding shader

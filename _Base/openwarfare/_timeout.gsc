@@ -269,6 +269,26 @@ endTimeout()
 }
 
 
+/*
+=============
+waitTimeout
+
+If a tactical timeout is active, wait until it ends.
+Returns true when a timeout was waited out, false otherwise.
+=============
+*/
+waitTimeout()
+{
+	if ( !isDefined( level.inTimeoutPeriod ) || !level.inTimeoutPeriod )
+		return false;
+
+	while ( level.inTimeoutPeriod )
+		wait (0.05);
+
+	return true;
+}
+
+
 createHUDelements( playerTeam )
 {
 	// "Timeout called!" legend
