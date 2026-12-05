@@ -1,0 +1,4 @@
+name=Enhanced Night Vision 
+iwd=nightvis
+gsc=_nightvisionenhanced
+cfg=nightvisionenhanced

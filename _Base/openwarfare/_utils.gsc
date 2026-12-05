@@ -1165,6 +1165,12 @@ isSpectating()
 }
 
 
+isBot( player )
+{
+	return isDefined( player ) && isPlayer( player ) && player getGUID() == "0";
+}
+
+
 rulesetDvar( varName, varValue )
 {
 	// Store the variable for in-game monitoring
@@ -1322,7 +1328,7 @@ switchPlayerTeam( newTeam, halfTimeSwitch )
 
 	if ( resetClass ) {
 		self maps\mp\gametypes\_globallogic::beginClassChoice();
-		self setclientdvar( "g_scriptMainMenu", game[ "menu_class_" + self.pers["team"] ] );
+		self setclientdvar( "g_scriptMainMenu", game["menu_class"] );
 	}
 }
 
@@ -1461,4 +1467,93 @@ getLastAlivePlayer()
 	}
 
 	return winner;
+}
+
+fadeHudElem( hudElem, fadeTime )
+{
+	if ( !isDefined( hudElem ) )
+		return;
+	hudElem fadeOverTime( fadeTime );
+	hudElem.alpha = 0;
+}
+
+enableEnemyRadarDisplay( mode )
+{
+	if ( mode == 0 )
+		return;
+
+	level.enemyRadarDisplayMode = mode;
+	if ( mode == 1 )
+		level.blockHardpointUav = true;
+
+	level notify( "radar_timer_kill_allies" );
+	level notify( "radar_timer_kill_axis" );
+
+	players = level.players;
+	for ( i = 0; i < players.size; i++ )
+	{
+		if ( isDefined( players[i] ) )
+			players[i] notify( "radar_timer_kill" );
+	}
+
+	if ( mode == 1 && level.teamBased )
+	{
+		setTeamRadar( "allies", true );
+		setTeamRadar( "axis", true );
+		setDvar( "ui_uav_allies", 1 );
+		setDvar( "ui_uav_axis", 1 );
+	}
+
+	players = level.players;
+	for ( i = 0; i < players.size; i++ )
+	{
+		if ( isDefined( players[i] ) )
+			players[i] enablePlayerEnemyRadarDisplay( mode );
+	}
+}
+
+enablePlayerEnemyRadarDisplay( mode )
+{
+	if ( mode == 0 )
+		return;
+
+	if ( mode == 1 )
+	{
+		if ( self hasPerk( "specialty_gpsjammer" ) )
+			self unsetPerk( "specialty_gpsjammer" );
+
+		self.hasRadar = true;
+		self setClientDvar( "ui_uav_client", 1 );
+		return;
+	}
+
+	self setClientDvar( "g_compassShowEnemies", 1 );
+}
+
+disableEnemyRadarDisplay()
+{
+	level.enemyRadarDisplayMode = 0;
+	level.blockHardpointUav = false;
+
+	if ( level.teamBased )
+	{
+		setTeamRadar( "allies", false );
+		setTeamRadar( "axis", false );
+		setDvar( "ui_uav_allies", 0 );
+		setDvar( "ui_uav_axis", 0 );
+	}
+
+	players = level.players;
+	for ( i = 0; i < players.size; i++ )
+	{
+		if ( isDefined( players[i] ) )
+			players[i] disablePlayerEnemyRadarDisplay();
+	}
+}
+
+disablePlayerEnemyRadarDisplay()
+{
+	self.hasRadar = false;
+	self setClientDvar( "ui_uav_client", 0 );
+	self setClientDvar( "g_compassShowEnemies", 0 );
 }

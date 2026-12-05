@@ -22,6 +22,7 @@ init()
 {
 	// Get the main module's dvar
 	level.scr_power_rank_mode = getdvarx( "scr_power_rank_mode", "int", 0, 0, 2 );
+	level.scr_power_rank_prestige = getdvarx( "scr_power_rank_prestige", "int", 1, 0, 1 );
 
 	// Check if we need to run this process
 	if ( level.scr_power_rank_mode == 0 || !level.rankedMatch )
@@ -30,7 +31,7 @@ init()
 	level.scr_power_rank_delay = getdvarx( "scr_power_rank_delay", "float", 0.5, 0.5, 2.0 );
 	
 	// Let's load the minimum experience here to make everything faster
-	level.maxPower = int(tableLookup( "mp/rankTable.csv", 0, "maxpower", 1 ));
+	level.maxPower = int(tableLookup( "mp/rankTable.csv", 0, "maxrank", 1 ));
 	level.powerRankInfoMinXp = [];
 	for ( rankId = 1; rankId <= level.maxPower; rankId++ ) {
 		level.powerRankInfoMinXp[ rankId ] = maps\mp\gametypes\_rank::getRankInfoMinXp( rankId );
@@ -61,13 +62,19 @@ onPlayerSpawned()
 givePowerRankXP()
 {
 	self endon("disconnect");
+
+	if ( level.scr_power_rank_prestige && isDefined( self.pers["prestige"] ) && self.pers["prestige"] > 0 )
+		return;
 	
-	// Check if we need to give XP to the player	
-	if ( self.pers["rankxp"] < level.powerRankInfoMinXp[ level.maxPower ] ) {
+	// Stop at the start of the max rank in the table.
+	targetXp = level.powerRankInfoMinXp[ level.maxPower ];
+
+	if ( self.pers["rankxp"] < targetXp ) {
 		
-		// Assign enough XP to advance 3 ranks at a time
 		for ( rankId = 1; rankId <= level.maxPower; rankId++ ) {
 			rankXp = level.powerRankInfoMinXp[ rankId ];
+			if ( rankXp > targetXp )
+				rankXp = targetXp;
 			
 			if ( rankXp > self.pers["rankxp"] ) {
 				rankXp -= self.pers["rankxp"];
@@ -75,12 +82,20 @@ givePowerRankXP()
 				self maps\mp\gametypes\_rank::updateRank();
 				wait ( level.scr_power_rank_delay );
 			}
+
+			if ( self.pers["rankxp"] >= targetXp )
+				break;
+		}
+
+		if ( self.pers["rankxp"] < targetXp )
+		{
+			self maps\mp\gametypes\_rank::giveRankXP( "powerrank", targetXp - self.pers["rankxp"], true );
+			self maps\mp\gametypes\_rank::updateRank();
 		}
 		
-		// Let the player know about the promotion to max level
 		self maps\mp\gametypes\_rank::updateRankAnnounceHUD( true );
 	}
-	
+
 	// Check if we need to unlock the special attachments and camos for the player
 	if ( level.scr_power_rank_mode == 2 ) {
 		self unlockSpecialAttachments();

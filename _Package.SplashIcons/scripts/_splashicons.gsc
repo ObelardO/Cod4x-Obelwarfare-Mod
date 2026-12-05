@@ -237,22 +237,27 @@ onPlayerKilled( victim, weapon, meansOfDeath, damage, hitloc )
 	}
 
 
-	if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+	if( level.teamBased && isDefined( victim.lastKilledPlayer ) && isDefined( victim.lastKillTime ) )
 	{
-		attacker thread splashNotifyDelayed( "avenger" );
+		if( victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+			attacker thread splashNotifyDelayed( "avenger" );
 	}
 
 
-	if( level.teamBased && isDefined( victim.lastAttackedPlayer ) && isAlive( victim.lastAttackedPlayer ) && victim.lastAttackedPlayer != attacker && ( curTime - victim.lastAttackedTime ) < 5000 )
-	{ 
-		attacker thread splashNotifyDelayed( "defender" );
+	if( level.teamBased && isDefined( victim.lastAttackedPlayer ) && isDefined( victim.lastAttackedTime ) )
+	{
+		if( isAlive( victim.lastAttackedPlayer ) && victim.lastAttackedPlayer != attacker && ( curTime - victim.lastAttackedTime ) < 5000 )
+			attacker thread splashNotifyDelayed( "defender" );
 	}
 
 
-	if( isdefined( attacker.lastKilledBy ) && attacker.lastKilledBy == victim )// && level.players.size > 2)
+	if( isDefined( attacker.lastKilledBy ) )
 	{
-		attacker.lastKilledBy = undefined;
-		attacker thread splashNotifyDelayed( "revenge" );
+		if( attacker.lastKilledBy == victim )// && level.players.size > 2)
+		{
+			attacker.lastKilledBy = undefined;
+			attacker thread splashNotifyDelayed( "revenge" );
+		}
 	}
 
 
@@ -452,7 +457,7 @@ splashNotify( splash )
 		splashNotify[0].vertAlign = "middle";
 		splashNotify[0] setText( getSplashTitle( splash.name ) );
 		splashNotify[0].glowcolor = ( 0.15, 1.0, 0.15 );
-		splashNotify[0].glowalpha = 0.5;//getSplashColorRGBA(splash.name,8);
+		splashNotify[0].glowalpha = 0.333;//getSplashColorRGBA(splash.name,8);
 		splashNotify[0].sort = 1001;
 		//splashNotify[0] maps\mp\gametypes\_hud::fontPulseInit();
 		splashNotify[0].hideWhenInMenu = true;

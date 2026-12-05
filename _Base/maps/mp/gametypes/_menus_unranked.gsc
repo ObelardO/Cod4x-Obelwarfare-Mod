@@ -14,39 +14,32 @@
 init()
 {
 	game["menu_team"] = "team_marinesopfor";
-	game["menu_class_allies"] = "class_marines";
+	game["menu_class_allies"] = "class";
 	game["menu_changeclass_allies"] = "changeclass_marines_mw";
-	game["menu_class_axis"] = "class_opfor";
+	game["menu_class_axis"] = "class";
 	game["menu_changeclass_axis"] = "changeclass_opfor_mw";
 	game["menu_class"] = "class";
 	game["menu_changeclass"] = "changeclass_mw";
-	game["menu_changeclass_offline"] = "changeclass_offline";
 
 	game["menu_callvote"] = "callvote";
 	game["menu_muteplayer"] = "muteplayer";
 	precacheMenu(game["menu_callvote"]);
 	precacheMenu(game["menu_muteplayer"]);
 	
-	// game summary popups
-	game["menu_eog_unlock"] = "popup_unlock";
-	game["menu_eog_summary"] = "popup_summary";
-	game["menu_eog_unlock_page1"] = "popup_unlock_page1";
-	game["menu_eog_unlock_page2"] = "popup_unlock_page2";
+	game["menu_eog_main"] = "endofgame";
 
+	// The page cards are opened from this shell, so they do not take a precache slot.
+	game["menu_eog_unlock"] = "popup_eog";
+
+	precacheMenu(game["menu_eog_main"]);
 	precacheMenu(game["menu_eog_unlock"]);
-	precacheMenu(game["menu_eog_summary"]);
-	precacheMenu(game["menu_eog_unlock_page1"]);
-	precacheMenu(game["menu_eog_unlock_page2"]);
 
 	precacheMenu("scoreboard");
 	precacheMenu(game["menu_team"]);
-	precacheMenu(game["menu_class_allies"]);
 	precacheMenu(game["menu_changeclass_allies"]);
-	precacheMenu(game["menu_class_axis"]);
 	precacheMenu(game["menu_changeclass_axis"]);
 	precacheMenu(game["menu_class"]);
 	precacheMenu(game["menu_changeclass"]);
-	precacheMenu(game["menu_changeclass_offline"]);
 	precacheString( &"MP_HOST_ENDED_GAME" );
 	precacheString( &"MP_HOST_ENDGAME_RESPONSE" );
 

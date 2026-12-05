@@ -1,0 +1,3 @@
+name=Event Wedding
+iwd=zevent_wed
+gsc=_weddingevent.gsc

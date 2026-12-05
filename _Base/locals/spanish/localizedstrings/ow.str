@@ -53,7 +53,7 @@ REFERENCE OBJECTIVES_ATTACKERS_BEL
 LANG_SPANISH "Gana puntos por cazar a los corredores enemigos."
 
 REFERENCE OBJECTIVES_DEFENDERS_BEL
-LANG_SPANISH "Gana puntos por sobrevivir y la eliminación de los jugadores enemigos."
+LANG_SPANISH "Gana puntos por sobrevivir y la eliminaciï¿½n de los jugadores enemigos."
 
 REFERENCE OBJECTIVES_ATTACKERS_BEL_SCORE
 LANG_SPANISH "Gana puntos por cazar a los corredores enemigos. El primer jugador que consiga &&1 puntos gana."
@@ -133,13 +133,13 @@ LANG_SPANISH "Esperando perder la bandera o..."
 // maps/mp/gametypes/ctf.gsc
 //******************************************************************************
 REFERENCE ENEMY_FLAG_DROPPED
-LANG_SPANISH "¡La bandera enemiga ha sido soltada!"
+LANG_SPANISH "ï¿½La bandera enemiga ha sido soltada!"
 
 REFERENCE ENEMY_FLAG_RETURNED_BY
-LANG_SPANISH "¡La bandera enemiga ha sido devuelta por &&1!"
+LANG_SPANISH "ï¿½La bandera enemiga ha sido devuelta por &&1!"
 
 REFERENCE FLAG_DROPPED
-LANG_SPANISH "¡Tu bandera ha sido soltada!"
+LANG_SPANISH "ï¿½Tu bandera ha sido soltada!"
 
 REFERENCE FLAG_DROPPED_BY
 LANG_SPANISH "&&1 solto tu bandera!"
@@ -355,6 +355,9 @@ LANG_ENGLISH "Eliminate all the other players."
 REFERENCE UAV_ON
 LANG_ENGLISH "UAV Activated Permanently"
 
+REFERENCE COMPASS_ON
+LANG_ENGLISH "Enemies shown on compass"
+
 
 //******************************************************************************
 // maps/mp/gametypes/re.gsc
@@ -396,7 +399,7 @@ REFERENCE RE_DROPPED_BY
 LANG_SPANISH "^3&&1^7 ha soltado la ^3&&2^7."
 
 REFERENCE RE_RETURNED
-LANG_SPANISH "La ^3&&1^7 ha sido sido devuelto a su ubicación original."
+LANG_SPANISH "La ^3&&1^7 ha sido sido devuelto a su ubicaciï¿½n original."
 
 REFERENCE RE_RETRIEVED
 LANG_SPANISH "^3&&1^7 ha logrado recuperar la ^3&&2^7."
@@ -466,68 +469,6 @@ REFERENCE REMINDER
 LANG_SPANISH "Recordatorio..."
 
 
-//******************************************************************************
-// mp/rankTable.csv
-//******************************************************************************
-REFERENCE RANK_PRESTIGE1
-LANG_SPANISH "Prestige MGS."
-
-REFERENCE RANK_PRESTIGE2
-LANG_SPANISH "Prestige CSM."
-
-REFERENCE RANK_PRESTIGE3
-LANG_SPANISH "Prestige SMOTA."
-
-REFERENCE RANK_PRESTIGE4
-LANG_SPANISH "Prestige CWO."
-
-REFERENCE RANK_PRESTIGE5
-LANG_SPANISH "Prestige Lt."
-
-REFERENCE RANK_PRESTIGE6
-LANG_SPANISH "Prestige Maj."
-
-REFERENCE RANK_PRESTIGE7
-LANG_SPANISH "Prestige Col."
-
-REFERENCE RANK_PRESTIGE8
-LANG_SPANISH "Prestige CrSM."
-
-REFERENCE RANK_PRESTIGE9
-LANG_SPANISH "Prestige GOTA."
-
-REFERENCE RANK_PRESTIGE10
-LANG_SPANISH "Prestige SC."
-
-REFERENCE RANK_PRESTIGE1_FULL
-LANG_SPANISH "Prestige Master Gny. Sergeant"
-
-REFERENCE RANK_PRESTIGE2_FULL
-LANG_SPANISH "Prestige Command Sergeant Major"
-
-REFERENCE RANK_PRESTIGE3_FULL
-LANG_SPANISH "Prestige S.M.O.T.A."
-
-REFERENCE RANK_PRESTIGE4_FULL
-LANG_SPANISH "Prestige C.W.O."
-
-REFERENCE RANK_PRESTIGE5_FULL
-LANG_SPANISH "Prestige Lieutenant"
-
-REFERENCE RANK_PRESTIGE6_FULL
-LANG_SPANISH "Prestige Major"
-
-REFERENCE RANK_PRESTIGE7_FULL
-LANG_SPANISH "Prestige Colonel"
-
-REFERENCE RANK_PRESTIGE8_FULL
-LANG_SPANISH "Prestige C.S.M."
-
-REFERENCE RANK_PRESTIGE9_FULL
-LANG_SPANISH "Prestige G.O.T.A."
-
-REFERENCE RANK_PRESTIGE10_FULL
-LANG_SPANISH "Prestige Supreme Commander"
 
 
 //******************************************************************************
@@ -576,7 +517,7 @@ REFERENCE AACP_PLAYER_RETURNED
 LANG_SPANISH "^3Has sido retornado a tu ultimo Spawn!"
 
 REFERENCE AACP_PLAYER_POINTOUT
-LANG_SPANISH "Señalar jugador a matar"
+LANG_SPANISH "Seï¿½alar jugador a matar"
 
 REFERENCE   AACP_PLAYER_SHOCK
 LANG_SPANISH "Shock Jugador"
@@ -751,10 +692,10 @@ LANG_SPANISH "Ubicacion: ^3&&1^7. Distancia: ^3&&2^7."
 // openwarfare/_guidcs.gsc
 //******************************************************************************
 REFERENCE GUIDCS_GUID_NOT_ALLOWED
-LANG_SPANISH "Su GUID no está permitida en este servidor..."
+LANG_SPANISH "Su GUID no estï¿½ permitida en este servidor..."
 
 REFERENCE GUIDCS_INFORMATION
-LANG_SPANISH "Para obtener más información, por favor vaya a:"
+LANG_SPANISH "Para obtener mï¿½s informaciï¿½n, por favor vaya a:"
 
 REFERENCE GUIDCS_CONTACT
 LANG_SPANISH "&&1"
@@ -791,10 +732,10 @@ REFERENCE MEDIC_HEALING_PARTIAL
 LANG_SPANISH "Cura terminada. Algunas vendas fueron usadas."
 
 REFERENCE TEAMMATE_BANDAGE
-LANG_SPANISH "Tu compañero esta vendandote. Espera hasta que termine."
+LANG_SPANISH "Tu compaï¿½ero esta vendandote. Espera hasta que termine."
 
 REFERENCE TEAMMATE_HEAL
-LANG_SPANISH "Tu compañero esta curandote. Espera hasta que termine."
+LANG_SPANISH "Tu compaï¿½ero esta curandote. Espera hasta que termine."
 
 
 //******************************************************************************
@@ -872,13 +813,13 @@ LANG_SPANISH "Quita el tag del Clan y reconectate al server..."
 // openwarfare/_powerrank.gsc
 //******************************************************************************
 REFERENCE POWER_RANK_ATTACHMENTS
-LANG_SPANISH "¡Todos sus accesorios han sido desbloqueados!"
+LANG_SPANISH "ï¿½Todos sus accesorios han sido desbloqueados!"
 
 REFERENCE POWER_RANK_CAMOS
-LANG_SPANISH "¡Todos sus camuflajes han sido desbloqueados!"
+LANG_SPANISH "ï¿½Todos sus camuflajes han sido desbloqueados!"
 
 REFERENCE POWER_RANKED
-LANG_SPANISH "¡Has subido de nivel!"
+LANG_SPANISH "ï¿½Has subido de nivel!"
 
 
 //******************************************************************************
@@ -911,13 +852,13 @@ LANG_SPANISH "&&1 yd"
 // openwarfare/_readyupperiod.gsc
 //******************************************************************************
 REFERENCE READYUP_ALL_PLAYERS_READY
-LANG_SPANISH "¡Todos los jugadores estan preparados!"
+LANG_SPANISH "ï¿½Todos los jugadores estan preparados!"
 
 REFERENCE READYUP_MOD_CHECKSUMS
 LANG_SPANISH "^3CheckSums^7: &&1."
 
 REFERENCE READYUP_NOPASSWORD
-LANG_SPANISH "¡Advertencia! ¡El servidor no tiene contraseña!"
+LANG_SPANISH "ï¿½Advertencia! ï¿½El servidor no tiene contraseï¿½a!"
 
 REFERENCE READYUP_NOT_READY
 LANG_SPANISH "No preparado"
@@ -997,13 +938,19 @@ REFERENCE STRATEGY_BYPASSED
 LANG_SPANISH "Evitado"
 
 REFERENCE STRATEGY_GET_READY
-LANG_SPANISH "¡Preparate!"
+LANG_SPANISH "ï¿½Preparate!"
 
 REFERENCE STRATEGY_PERIOD_FINISHED
 LANG_SPANISH "El tiempo estrategico se ha acabado"
 
 REFERENCE STRATEGY_PERIOD_STARTED
 LANG_SPANISH "Tiempo estrategico de ronda:"
+
+REFERENCE STRATEGY_ROUND
+LANG_SPANISH "Ronda &&1"
+
+REFERENCE STRATEGY_ROUND_LIMIT
+LANG_SPANISH "Ronda &&1 de &&2"
 
 REFERENCE PRESS_TO_BYPASS
 LANG_SPANISH "Pulsa^3 [{+activate}] ^7para evitar"
@@ -1013,7 +960,7 @@ LANG_SPANISH "Pulsa^3 [{+activate}] ^7para evitar"
 // openwarfare/_timeout.gsc
 //******************************************************************************
 REFERENCE TIMEOUT_CALLED
-LANG_SPANISH "¡Tiempo muerto solicitado!"
+LANG_SPANISH "ï¿½Tiempo muerto solicitado!"
 
 REFERENCE TIMEOUTS_LEFT
 LANG_SPANISH "^3&&1^7 solicito un tiempo muerto. A tu equipo le restan ^3&&2^7 tiempos fuera."
@@ -1026,7 +973,7 @@ LANG_SPANISH "^3&&1^7 intento solicitar un tiempo muerto, pero a nuestro equipo 
 // openwarfare/_tkmonitor.gsc
 //******************************************************************************
 REFERENCE TK_WATCHFIRE
-LANG_SPANISH "¡Mas cuidado soldado!"
+LANG_SPANISH "ï¿½Mas cuidado soldado!"
 
 
 //******************************************************************************
@@ -1170,13 +1117,29 @@ LANG_SPANISH "Presiona ^1[[{+activate}]] ^7para navegar entre comandos.\nPresion
 
 
 //******************************************************************************
+// maps\mp\gametypes\_finalkillcam.gsc
+//******************************************************************************
+REFERENCE FINALCAM_PLAYER_VS_PLAYER
+LANG_SPANISH "&&1 ^1VS ^7&&2"
+
+REFERENCE FINALCAM_PLAYER_SUICIDE
+LANG_SPANISH "SUICIDIO: ^7&&1"
+
+REFERENCE FINALCAM_MATCH_WIN
+LANG_SPANISH "KILL DE VICTORIA DE PARTIDA"
+
+REFERENCE FINALCAM_ROUND_WIN
+LANG_SPANISH "KILL DE VICTORIA DE RONDA"
+
+
+//******************************************************************************
 // ui_mp/connect.menu
 //******************************************************************************
 REFERENCE BROUGHT2UBY
 LANG_SPANISH "Brought to you by..."
 
 REFERENCE SERVERPOWEREDBY
-LANG_SPANISH "Server powered by..."
+LANG_SPANISH "Legacy Mod"
 
 
 //******************************************************************************
@@ -1294,7 +1257,7 @@ LANG_SPANISH "Field of View"
 // ui_mp/scriptmenus/class.menu
 //******************************************************************************
 REFERENCE FAVORITE_ADD
-LANG_SPANISH "Añadir servidor a favoritos"
+LANG_SPANISH "Aï¿½adir servidor a favoritos"
 
 REFERENCE SERVER_INFORMATION
 LANG_SPANISH "Informacion del Server"
@@ -1337,7 +1300,7 @@ REFERENCE EOG_DEATHSTREAK
 LANG_SPANISH "Mejor racha de muertes"
 
 REFERENCE EOG_TEAMKILLS
-LANG_SPANISH "Asesinato de compañeros"
+LANG_SPANISH "Asesinato de compaï¿½eros"
 
 REFERENCE EOG_BESTPLAYER
 LANG_SPANISH "Mejor Jugador"
@@ -1347,31 +1310,6 @@ LANG_SPANISH "Jugador mas debil"
 
 REFERENCE EOG_DISTANCE
 LANG_SPANISH "Maxima Distancia Recorrida"
-
-
-//******************************************************************************
-// ui_mp/scriptmenus/ow_cac_editor.menu
-//******************************************************************************
-REFERENCE CAC_CAMO
-LANG_SPANISH "Camouflage primario"
-
-REFERENCE CAC_CLASS
-LANG_SPANISH "Clases personalizadas"
-
-REFERENCE CAC_PRIMARY_ATTACHMENT
-LANG_SPANISH "Accesorio"
-
-REFERENCE CAC_SECONDARY_ATTACHMENT
-LANG_SPANISH "Ventaja 2"
-
-REFERENCE CAC_SIDE_ARM_ATTACHMENT
-LANG_SPANISH "Accesorio arma corta"
-
-REFERENCE CAC_SUBMIT
-LANG_SPANISH "Enviar cambios"
-
-REFERENCE CAC_TITLE
-LANG_SPANISH "Editor de clases personalizadas"
 
 
 //******************************************************************************
@@ -1386,6 +1324,26 @@ LANG_ENGLISH "Broadcaster"
 //******************************************************************************
 REFERENCE SERVER_INFO
 LANG_SPANISH "INFORMACION"
+
+
+//******************************************************************************
+// openwarfare/_teamassign.gsc
+//******************************************************************************
+REFERENCE AUTOBALANCE_SKILL_NOW
+LANG_SPANISH "Equilibrando equipos por habilidad"
+
+REFERENCE AUTOBALANCE_SKILL_SECONDS
+LANG_SPANISH "Equilibrando equipos por habilidad en &&1 segundos"
+
+REFERENCE AUTOBALANCE_SKILL_NEXT_ROUND
+LANG_SPANISH "Los equipos se equilibrarï¿½n por habilidad en la siguiente ronda"
+
+
+//******************************************************************************
+// ui_mp/challenges.menu, ui_mp/scriptmenus/class.menu
+//******************************************************************************
+REFERENCE ACHIEVEMENTS
+LANG_SPANISH "Achievements"
 
 
 ENDMARKER

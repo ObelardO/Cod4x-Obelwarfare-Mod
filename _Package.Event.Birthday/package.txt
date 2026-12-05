@@ -1,0 +1,3 @@
+name=Event Birthday
+iwd=zevent_zbirth
+gsc=_birthdayevent
