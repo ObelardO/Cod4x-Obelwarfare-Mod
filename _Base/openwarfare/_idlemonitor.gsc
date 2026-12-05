@@ -103,10 +103,28 @@ idleMonitor()
 	self.lastActivity = gettime();
 	self.idleWarned = false;
 	self.idleSwitched = false;
+	timeoutPauseStart = undefined;
 
 	for (;;)
 	{
 		wait (0.05);
+
+		// Frozen players look idle. Hold the idle clock until the timeout ends.
+		if ( level.inTimeoutPeriod )
+		{
+			if ( !isDefined( timeoutPauseStart ) )
+			{
+				timeoutPauseStart = gettime();
+				self.idleWarned = false;
+				self destroyIdleTimer();
+			}
+			continue;
+		}
+		else if ( isDefined( timeoutPauseStart ) )
+		{
+			self.lastActivity += gettime() - timeoutPauseStart;
+			timeoutPauseStart = undefined;
+		}
 
 		// Check that the player is not spectating
 		if ( isDefined( self.pers["team"] ) && self.pers["team"] != "spectator" ) {
