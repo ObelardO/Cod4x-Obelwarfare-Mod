@@ -9,7 +9,7 @@ EnhancedNightVis
 //Event.Wedding
 Event.Winter
 //Event.Xmas
-Event.Birthday
+//Event.Birthday
 FinalDuel
 FinalMapVoting
 IngameClassEditor

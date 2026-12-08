@@ -4498,6 +4498,8 @@ applyNetRateForce()
 		self setClientDvars( "cl_maxpackets", level.scr_force_maxpackets, "ui_net_packets_locked", 1 );
 	else
 		self setClientDvar( "ui_net_packets_locked", 0 );
+
+	self setClientDvar( "rate", getDvarInt( "sv_maxRate" ) );
 }
 
 watchNetRateForce()

@@ -1462,13 +1462,13 @@ REFERENCE NET_RESEND
 LANG_ENGLISH "Repeat uploads"
 
 REFERENCE NET_HINT_SNAPS
-LANG_ENGLISH "How many times per second game receives world updates from server. This value can be limited by server tickrate."
+LANG_ENGLISH "How many times per second game receives world updates from server. This value can be limited by server tickrate. Default: 20."
 
 REFERENCE NET_HINT_PACKETS
-LANG_ENGLISH "How many times per second the game sends messages to the server."
+LANG_ENGLISH "How many times per second the game sends messages to the server. Default: 30."
 
 REFERENCE NET_HINT_RESEND
-LANG_ENGLISH "Duplicate sent messages. This is useful on a bad connection."
+LANG_ENGLISH "Duplicate sent messages. This is useful on a bad connection. Default: Disabled."
 
 REFERENCE NET_RESEND_OFF
 LANG_ENGLISH "Disabled"
