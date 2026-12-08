@@ -1379,4 +1379,11 @@ REFERENCE NET_RESEND_5
 LANG_PORTUGUESE "5x"
 
 
+//******************************************************************************
+// ui_mp/options_graphics_pc.menu
+//******************************************************************************
+REFERENCE MENU_MAXFPS
+LANG_PORTUGUESE "Limit refresh rate"
+
+
 ENDMARKER

@@ -1311,6 +1311,9 @@ LANG_ITALIAN "Distanza Massima Percorsa"
 REFERENCE MENU_FOV
 LANG_ITALIAN "Field of View"
 
+REFERENCE MENU_MAXFPS
+LANG_ITALIAN "Limit refresh rate"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/team_marinesopfor.menu

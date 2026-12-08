@@ -1372,6 +1372,9 @@ LANG_RUSSIAN "Пройдено"
 REFERENCE MENU_FOV
 LANG_RUSSIAN "Угол обзора"
 
+REFERENCE MENU_MAXFPS
+LANG_RUSSIAN "Макс. частота обновления"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/class.menu

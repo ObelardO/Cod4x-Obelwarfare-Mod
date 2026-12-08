@@ -1252,6 +1252,9 @@ LANG_FRENCH "Distance Parcourue"
 REFERENCE MENU_FOV
 LANG_FRENCH "Field of View"
 
+REFERENCE MENU_MAXFPS
+LANG_FRENCH "Limit refresh rate"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/class.menu

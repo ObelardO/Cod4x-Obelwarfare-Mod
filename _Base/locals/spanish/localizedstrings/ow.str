@@ -1252,6 +1252,9 @@ LANG_SPANISH "Distancia Recorrida"
 REFERENCE MENU_FOV
 LANG_SPANISH "Field of View"
 
+REFERENCE MENU_MAXFPS
+LANG_SPANISH "Limit refresh rate"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/class.menu

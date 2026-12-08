@@ -401,6 +401,7 @@ rawfile,ui_mp/includes/controls_multi_slot42.inc
 rawfile,ui_mp/includes/team_is.inc
 rawfile,ui_mp/includes/challenges_rows.inc
 rawfile,ui_mp/includes/callvote_buttons.inc
+rawfile,ui_mp/includes/ui_extensions.inc
 rawfile,ui_mp/cac.inc,,
 
 sound,daycycle,,all_mp

@@ -1352,6 +1352,9 @@ LANG_ENGLISH "Distance Traveled"
 REFERENCE MENU_FOV
 LANG_ENGLISH "Field of View"
 
+REFERENCE MENU_MAXFPS
+LANG_ENGLISH "Limit refresh rate"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/class.menu

@@ -1311,6 +1311,9 @@ LANG_GERMAN "Zurückgelegte Entfernung"
 REFERENCE MENU_FOV
 LANG_GERMAN "Field of View"
 
+REFERENCE MENU_MAXFPS
+LANG_GERMAN "Limit refresh rate"
+
 
 //******************************************************************************
 // ui_mp/scriptmenus/team_marinesopfor.menu
