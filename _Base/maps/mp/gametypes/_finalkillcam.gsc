@@ -123,10 +123,21 @@ startFinalKillcam( winner, mode )
     timeLength = viewTimeLength + finalDelay;
     timeOffset = viewTimeLength + startDelay;
 
-    //if we're not looking back in time far enough to even see the death, cancel (check for 400 frames = 20 seconds for 20 fps)
-    if( timeOffset >= 400 / getDvarInt( "sv_fps" ) )
-    {
+    fps = getDvarInt( "sv_fps" );
+
+    // 1200 is NUM_ARCHIVED_FRAMES. One second of that is the delta base, so it cannot be shown.
+    maxLookback = ( 1200 - fps ) / fps;
+
+    // The death itself is no longer in the archive.
+    if ( startDelay >= maxLookback )
         return;
+
+    // Shorten only the pre-death lead-in. The death and the second after it still play.
+    if ( timeOffset > maxLookback )
+    {
+        viewTimeLength = maxLookback - startDelay;
+        timeOffset = maxLookback;
+        timeLength = viewTimeLength + finalDelay;
     }
     
     level.finalKillcamInProgress = true;

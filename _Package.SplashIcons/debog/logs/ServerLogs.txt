@@ -1,0 +1,146 @@
+Rcon from 87.247.157.159:57713: status
+Rcon from 87.247.157.159:57714: status
+Rcon from 87.247.157.159:57715: set ac_iw4mPing 1796394958
+Rcon from 87.247.157.159:57716: status
+Rcon from 87.247.157.159:57717: status
+(Attack)Masheckiy: MARKER_DIR_SOUTH
+Rcon from 87.247.157.159:57718: status
+Rcon from 87.247.157.159:57719: status
+(Attack)by.leg!t W1t3R: MARKER_DIR_SOUTH
+Rcon from 87.247.157.159:57720: status
+
+******* script runtime error *******
+pair '6555300' and 'undefined' has unmatching types 'int' and 'undefined': (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                 *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+pair 'undefined' and '10000' has unmatching types 'undefined' and 'int': (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                                         *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+cannot cast undefined to bool: (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                                         *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+cannot cast undefined to bool: (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                    *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+Hitch warning: 1421 msec frame time
+Adjusted frameEnd by 2 snaps - Requested time=6556559 Got time=6556700
+Adjusted frameEnd by 2 snaps - Requested time=6556559 Got time=6556700
+Adjusted frameEnd by 2 snaps - Requested time=6556559 Got time=6556700
+Adjusted frameEnd by 2 snaps - Requested time=6556559 Got time=6556700
+Adjusted frameEnd by 1 snaps - Requested time=6556636 Got time=6556700
+Rcon from 87.247.157.159:57721: status
+Rcon from 87.247.157.159:57722: status
+Rcon from 87.247.157.159:57723: set ac_iw4mPing 1796394989
+Rcon from 87.247.157.159:57724: status
+Rcon from 87.247.157.159:57725: status
+ObelardO: ÷òî-òî ãëþêè ñåãîäíÿ
+Rcon from 87.247.157.159:57726: status
+Rcon from 87.247.157.159:57727: status
+
+******* script runtime error *******
+pair '6581850' and 'undefined' has unmatching types 'int' and 'undefined': (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                 *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+pair 'undefined' and '10000' has unmatching types 'undefined' and 'int': (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                                         *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+cannot cast undefined to bool: (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                                                         *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+
+******* script runtime error *******
+cannot cast undefined to bool: (file 'scripts/_splashicons.gsc', line 240)
+ if( level.teamBased && isDefined( victim.lastKilledPlayer ) && victim.lastKilledPlayer != attacker && ( curTime - victim.lastKillTime ) < 10000 )
+                                                                                                    *
+called from:
+(file 'scripts/_splashicons.gsc', line 124)
+   attacker thread onPlayerKilled( self, sWeapon, sMeansOfDeath, iDamage, sHitLoc );   
+                   *
+started from:
+(file 'scripts/_splashicons.gsc', line 120)
+  self waittill( "player_killed", eInflictor, attacker, iDamage, sMeansOfDeath, sWeapon, vDir, sHitLoc, psOffsetTime, deathAnimDuration, fDistance );
+       *
+************************************
+Rcon from 87.247.157.159:57728: status
+Hitch warning: 1360 msec frame time
+Adjusted frameEnd by 1 snaps - Requested time=6583103 Got time=6583200
+Adjusted frameEnd by 1 snaps - Requested time=6583103 Got time=6583200
+Adjusted frameEnd by 1 snaps - Requested time=6583103 Got time=6583200
+Adjusted frameEnd by 1 snaps - Requested time=6583103 Got time=6583200
+Rcon from 87.247.157.159:57729: status
+Rcon from 87.247.157.159:57730: status
+Rcon from 87.247.157.159:57731: set ac_iw4mPing 1796395020
+Rcon from 87.247.157.159:57732: status

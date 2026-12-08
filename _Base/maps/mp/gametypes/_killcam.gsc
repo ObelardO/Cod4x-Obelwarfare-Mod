@@ -123,6 +123,20 @@ killcam(
 	}
 
 	killcamoffset = camtime + predelay;
+
+	fps = getDvarInt( "sv_fps" );
+
+	// 1200 is NUM_ARCHIVED_FRAMES. One second of that is the delta base, so it cannot be shown.
+	maxLookback = ( 1200 - fps ) / fps;
+
+	// Death is still stored. Cut the lead-in so the request stays inside the archive.
+	// If the death itself is already gone, leave the offset and let the trim below cancel the cam.
+	if ( predelay < maxLookback && killcamoffset > maxLookback )
+	{
+		camtime = maxLookback - predelay;
+		killcamoffset = maxLookback;
+		killcamlength = camtime + postdelay;
+	}
 	
 	self notify ( "begin_killcam", getTime() );
 	

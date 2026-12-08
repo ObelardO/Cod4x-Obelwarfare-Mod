@@ -67,8 +67,8 @@ init()
 	else		
 		level.maxhealth = getdvarx( "scr_player_maxhealth", "int", 100, 1, 500 );	
 
-	// Reset certain values no matter what the setting in the server
-	setDvar( "sv_fps", "20" );
+	// Reset certain values no matter what the setting in the server.
+	// sv_fps is left to the server config (engine default 20).
 	setDvar( "ui_hud_obituaries", "1" );
 	setDvar( "ui_hud_showobjicons", "1" );
 	setDvar( "g_antilag", getdvarx( "scr_antilag", "int", 0, 0, 1 ) );

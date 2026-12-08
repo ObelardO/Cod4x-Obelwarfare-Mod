@@ -1,0 +1,183 @@
+weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: (file 'maps/mp/gametypes/_weapons.gsc', line 1083)
+  damagearea waittill("trigger", player);
+  *
+called from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1006)
+ self thread claymoreDetonationThread();
+             *
+started from:
+(file 'maps/mp/gametypes/_weapons.gsc', line 1068)
+  wait .15;
+  *
+************************************
+
+******* script runtime error *******
+undefined is not an object: 
