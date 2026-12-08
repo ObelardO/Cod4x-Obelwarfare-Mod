@@ -1346,4 +1346,44 @@ REFERENCE ACHIEVEMENTS
 LANG_FRENCH "Achievements"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_FRENCH "Mises à jour/s"
+
+REFERENCE NET_PACKETS
+LANG_FRENCH "Envois/s"
+
+REFERENCE NET_RESEND
+LANG_FRENCH "Répéter les envois"
+
+REFERENCE NET_HINT_SNAPS
+LANG_FRENCH "Nombre de fois par seconde où le jeu reçoit les mises à jour du monde depuis le serveur. Cette valeur peut être limitée par le tickrate du serveur."
+
+REFERENCE NET_HINT_PACKETS
+LANG_FRENCH "Nombre de fois par seconde où le jeu envoie des messages au serveur."
+
+REFERENCE NET_HINT_RESEND
+LANG_FRENCH "Dupliquer les messages envoyés. Utile en cas de mauvaise connexion."
+
+REFERENCE NET_RESEND_OFF
+LANG_FRENCH "Désactivé"
+
+REFERENCE NET_RESEND_1
+LANG_FRENCH "1x"
+
+REFERENCE NET_RESEND_2
+LANG_FRENCH "2x"
+
+REFERENCE NET_RESEND_3
+LANG_FRENCH "3x"
+
+REFERENCE NET_RESEND_4
+LANG_FRENCH "4x"
+
+REFERENCE NET_RESEND_5
+LANG_FRENCH "5x"
+
+
 ENDMARKER

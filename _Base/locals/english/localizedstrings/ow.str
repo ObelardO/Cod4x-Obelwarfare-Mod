@@ -1446,4 +1446,44 @@ REFERENCE ACHIEVEMENTS
 LANG_ENGLISH "Achievements"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_ENGLISH "Updates per sec."
+
+REFERENCE NET_PACKETS
+LANG_ENGLISH "Uploads per sec."
+
+REFERENCE NET_RESEND
+LANG_ENGLISH "Repeat uploads"
+
+REFERENCE NET_HINT_SNAPS
+LANG_ENGLISH "How many times per second game receives world updates from server. This value can be limited by server tickrate."
+
+REFERENCE NET_HINT_PACKETS
+LANG_ENGLISH "How many times per second the game sends messages to the server."
+
+REFERENCE NET_HINT_RESEND
+LANG_ENGLISH "Duplicate sent messages. This is useful on a bad connection."
+
+REFERENCE NET_RESEND_OFF
+LANG_ENGLISH "Disabled"
+
+REFERENCE NET_RESEND_1
+LANG_ENGLISH "1x"
+
+REFERENCE NET_RESEND_2
+LANG_ENGLISH "2x"
+
+REFERENCE NET_RESEND_3
+LANG_ENGLISH "3x"
+
+REFERENCE NET_RESEND_4
+LANG_ENGLISH "4x"
+
+REFERENCE NET_RESEND_5
+LANG_ENGLISH "5x"
+
+
 ENDMARKER

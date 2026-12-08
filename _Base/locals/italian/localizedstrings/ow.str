@@ -1346,4 +1346,44 @@ REFERENCE ACHIEVEMENTS
 LANG_ITALIAN "Achievements"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_ITALIAN "Aggiornamenti/sec."
+
+REFERENCE NET_PACKETS
+LANG_ITALIAN "Invii/sec."
+
+REFERENCE NET_RESEND
+LANG_ITALIAN "Ripeti invii"
+
+REFERENCE NET_HINT_SNAPS
+LANG_ITALIAN "Quante volte al secondo il gioco riceve gli aggiornamenti del mondo dal server. Questo valore può essere limitato dal tickrate del server."
+
+REFERENCE NET_HINT_PACKETS
+LANG_ITALIAN "Quante volte al secondo il gioco invia messaggi al server."
+
+REFERENCE NET_HINT_RESEND
+LANG_ITALIAN "Duplica i messaggi inviati. È utile con una connessione scarsa."
+
+REFERENCE NET_RESEND_OFF
+LANG_ITALIAN "Disattivato"
+
+REFERENCE NET_RESEND_1
+LANG_ITALIAN "1x"
+
+REFERENCE NET_RESEND_2
+LANG_ITALIAN "2x"
+
+REFERENCE NET_RESEND_3
+LANG_ITALIAN "3x"
+
+REFERENCE NET_RESEND_4
+LANG_ITALIAN "4x"
+
+REFERENCE NET_RESEND_5
+LANG_ITALIAN "5x"
+
+
 ENDMARKER

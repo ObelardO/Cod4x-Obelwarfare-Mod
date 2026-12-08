@@ -58,6 +58,8 @@ init()
 	level.scr_enable_music = getDvarInt( "scr_enable_music" );
 	level.scr_eog_fastrestart = getdvarx( "scr_eog_fastrestart", "int", 0, 0, 500 );
 	level.scr_show_player_assignment = getdvarx( "scr_show_player_assignment", "int", 0, 0, 1 );
+	level.scr_force_snaps = getdvarx( "scr_force_snaps", "int", 20, 0, 75 );
+	level.scr_force_maxpackets = getdvarx( "scr_force_maxpackets", "int", 30, 0, 125 );
 
 	// Get the amount of health we'll be using for players	
 	if ( level.hardcoreMode )		
@@ -4485,6 +4487,30 @@ listenForGameEnd()
 }
 
 
+applyNetRateForce()
+{
+	if ( level.scr_force_snaps > 0 )
+		self setClientDvars( "snaps", level.scr_force_snaps, "ui_net_snaps_locked", 1 );
+	else
+		self setClientDvar( "ui_net_snaps_locked", 0 );
+
+	if ( level.scr_force_maxpackets > 0 )
+		self setClientDvars( "cl_maxpackets", level.scr_force_maxpackets, "ui_net_packets_locked", 1 );
+	else
+		self setClientDvar( "ui_net_packets_locked", 0 );
+}
+
+watchNetRateForce()
+{
+	self endon( "disconnect" );
+
+	for (;;)
+	{
+		self waittill( "spawned_player" );
+		self applyNetRateForce();
+	}
+}
+
 Callback_PlayerConnect()
 {
 	thread notifyConnecting();
@@ -4513,6 +4539,9 @@ Callback_PlayerConnect()
 		"bg_fallDamageMinHeight", level.scr_fallDamageMinHeight,
 		"bg_fallDamageMaxHeight", level.scr_fallDamageMaxHeight		
 	);
+
+	self applyNetRateForce();
+	self thread watchNetRateForce();
 
 	if ( level.hardcoreMode )
 	{

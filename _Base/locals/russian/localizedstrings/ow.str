@@ -1466,4 +1466,44 @@ REFERENCE ACHIEVEMENTS
 LANG_RUSSIAN "Достижения"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_RUSSIAN "Обновлений в сек."
+
+REFERENCE NET_PACKETS
+LANG_RUSSIAN "Отправлений в сек."
+
+REFERENCE NET_RESEND
+LANG_RUSSIAN "Повтор отправлений"
+
+REFERENCE NET_HINT_SNAPS
+LANG_RUSSIAN "Сколько раз в секунду игра получает обновление от сервера. Это значение может быть ограниченно на стороне сервера."
+
+REFERENCE NET_HINT_PACKETS
+LANG_RUSSIAN "Сколько раз в секунду игра отправляет сообщения на сервер."
+
+REFERENCE NET_HINT_RESEND
+LANG_RUSSIAN "Дублировать отправленные сообщения. Это полезно при плохом сетевом подключении."
+
+REFERENCE NET_RESEND_OFF
+LANG_RUSSIAN "Выкл."
+
+REFERENCE NET_RESEND_1
+LANG_RUSSIAN "1x"
+
+REFERENCE NET_RESEND_2
+LANG_RUSSIAN "2x"
+
+REFERENCE NET_RESEND_3
+LANG_RUSSIAN "3x"
+
+REFERENCE NET_RESEND_4
+LANG_RUSSIAN "4x"
+
+REFERENCE NET_RESEND_5
+LANG_RUSSIAN "5x"
+
+
 ENDMARKER

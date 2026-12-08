@@ -1346,4 +1346,44 @@ REFERENCE ACHIEVEMENTS
 LANG_SPANISH "Achievements"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_SPANISH "Actualizaciones/s"
+
+REFERENCE NET_PACKETS
+LANG_SPANISH "Envíos/s"
+
+REFERENCE NET_RESEND
+LANG_SPANISH "Repetir envíos"
+
+REFERENCE NET_HINT_SNAPS
+LANG_SPANISH "Cuántas veces por segundo el juego recibe actualizaciones del mundo del servidor. Este valor puede estar limitado por la tasa de tick del servidor."
+
+REFERENCE NET_HINT_PACKETS
+LANG_SPANISH "Cuántas veces por segundo el juego envía mensajes al servidor."
+
+REFERENCE NET_HINT_RESEND
+LANG_SPANISH "Duplicar los mensajes enviados. Es útil con una mala conexión."
+
+REFERENCE NET_RESEND_OFF
+LANG_SPANISH "Desactivado"
+
+REFERENCE NET_RESEND_1
+LANG_SPANISH "1x"
+
+REFERENCE NET_RESEND_2
+LANG_SPANISH "2x"
+
+REFERENCE NET_RESEND_3
+LANG_SPANISH "3x"
+
+REFERENCE NET_RESEND_4
+LANG_SPANISH "4x"
+
+REFERENCE NET_RESEND_5
+LANG_SPANISH "5x"
+
+
 ENDMARKER

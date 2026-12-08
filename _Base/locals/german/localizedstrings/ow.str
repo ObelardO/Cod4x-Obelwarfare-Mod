@@ -1346,4 +1346,44 @@ REFERENCE ACHIEVEMENTS
 LANG_GERMAN "Achievements"
 
 
+//******************************************************************************
+// ui_mp/options_multi.menu
+//******************************************************************************
+REFERENCE NET_SNAPS
+LANG_GERMAN "Updates pro Sek."
+
+REFERENCE NET_PACKETS
+LANG_GERMAN "Uploads pro Sek."
+
+REFERENCE NET_RESEND
+LANG_GERMAN "Uploads wiederholen"
+
+REFERENCE NET_HINT_SNAPS
+LANG_GERMAN "Wie oft pro Sekunde das Spiel Weltaktualisierungen vom Server empfängt. Dieser Wert kann durch die Server-Tickrate begrenzt werden."
+
+REFERENCE NET_HINT_PACKETS
+LANG_GERMAN "Wie oft pro Sekunde das Spiel Nachrichten an den Server sendet."
+
+REFERENCE NET_HINT_RESEND
+LANG_GERMAN "Gesendete Nachrichten werden dupliziert. Das ist bei einer schlechten Verbindung nützlich."
+
+REFERENCE NET_RESEND_OFF
+LANG_GERMAN "Deaktiviert"
+
+REFERENCE NET_RESEND_1
+LANG_GERMAN "1x"
+
+REFERENCE NET_RESEND_2
+LANG_GERMAN "2x"
+
+REFERENCE NET_RESEND_3
+LANG_GERMAN "3x"
+
+REFERENCE NET_RESEND_4
+LANG_GERMAN "4x"
+
+REFERENCE NET_RESEND_5
+LANG_GERMAN "5x"
+
+
 ENDMARKER
